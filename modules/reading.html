@@ -1,0 +1,1847 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>篇章精读 · 英语学习工作台</title>
+<style>
+:root{
+  --bg:#f6f8fb;--card:#fff;--ink:#172033;--muted:#738196;--line:#e6ebf2;
+  --mint:#24c8a4;--mint-dark:#0f8f77;--mint-bg:#ecfbf7;
+  --yellow:#c59b00;--yellow-line:#f2cc54;--yellow-bg:#fff7d7;
+  --red:#d54861;--red-bg:#fff1f4;--red-deep:#b8334a;
+  --shadow:0 10px 30px rgba(20,33,57,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;padding-bottom:92px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1320px;margin:0 auto;padding:18px 18px 28px}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+.title h1{margin:0 0 6px;font-size:26px;font-weight:800}
+.title p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.modeActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.selectBox,.ghost{display:flex;align-items:center;gap:8px;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#5a687d;font-size:12px}
+.selectBox span{font-weight:700;white-space:nowrap}
+.selectBox select{border:none;outline:none;background:transparent;color:#223041;font-weight:800;min-width:110px}
+.ghost{padding:0 12px}
+.ghost.active{border-color:#9de6d7;background:var(--mint-bg);color:var(--mint-dark)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.main{padding:18px 20px}
+.hero{padding:16px;border-radius:14px;border:1px solid #e2f3ee;background:linear-gradient(135deg,#f7fffc,#f6f8ff)}
+.heroRow{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.hero h2{margin:0 0 6px;font-size:21px}
+.hero p{margin:0;color:#657387;font-size:13px;line-height:1.72}
+.progressWrap{min-width:250px}.progressMeta{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);margin-bottom:6px}.progressBar{height:8px;background:#e9edf3;border-radius:999px;overflow:hidden}.progressBar i{display:block;height:100%;width:0;background:var(--mint)}
+
+.section{margin-top:14px;padding:14px 2px 12px;border-bottom:1px solid var(--line)}.section:last-of-type{border-bottom:none}
+.sectionHead{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px}.sectionHeadLeft{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}.sectionHead h3{margin:0;font-size:16px}.tag{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;background:var(--mint-bg);color:var(--mint-dark);font-size:11px;font-weight:800}.secActions{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.secToggle{border:1px solid var(--line);background:#fff;color:#607083;border-radius:999px;padding:5px 10px;font-size:12px}.secToggle.active{border-color:#97e4d4;background:var(--mint-bg);color:var(--mint-dark)}.secListen{border:1px solid #cdd8ea;background:#fff;color:#536783;border-radius:999px;padding:5px 10px;font-size:12px}.secListen.active{border-color:#8bc9ff;background:#eef7ff;color:#2266b2;font-weight:800}.secPlay{display:inline-flex;align-items:center;gap:5px;border:1px solid #bcd1ff;background:#edf4ff;color:#2f64d6;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800}.secPlay:hover{background:#e3edff;border-color:#9fbcf7}
+.section.transOn .translation,.app.showGlobalTrans .translation{display:block}
+.sentenceWrap{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;align-items:flex-start;border-radius:14px;padding:9px 12px 9px 8px;margin:4px 0;cursor:pointer;transition:.18s}.sentenceWrap:hover{background:#fbfdfd}.sentenceWrap.current{background:#eefdf8;box-shadow:inset 4px 0 0 var(--mint)}.sentenceWrap.located{background:#eef5ff;box-shadow:inset 4px 0 0 #4f7de8,0 0 0 2px rgba(79,125,232,.10)}.word.wordLocated,.phrase.wordLocated{background:#dce9ff!important;box-shadow:0 0 0 2px #8db2ff inset;border-radius:5px}.sentencePlay{width:32px;height:32px;border:none;border-radius:50%;background:#effaf7;color:var(--mint-dark);display:grid;place-items:center;font-size:14px;font-weight:900;margin-top:2px;transition:.15s}.sentencePlay:hover{background:#dcf7ef;transform:scale(1.04)}.sentenceWrap.current .sentencePlay{background:var(--mint);color:#fff}.sentenceContent{min-width:0}
+.sentenceLine{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.88;color:#20293b}
+.translation{display:none;color:#6d7d93;font-size:15px;line-height:1.72;padding:4px 0 0}
+.word,.phrase{border-radius:4px;padding:1px 2px;transition:.08s}
+.word.key,.phrase.good{border-bottom:2px solid #68ceb9;background:var(--mint-bg)}
+.word.focus,.phrase.focusPhrase{background:var(--yellow-bg);border-bottom:2px solid var(--yellow-line)}
+.word.speaking{background:#6edfc8;color:#0a5749}
+.phrase{display:inline;cursor:pointer}
+.answerFill{display:inline-flex;align-items:baseline;gap:6px;vertical-align:middle;padding:0 2px}
+.answerFill .qNo,.answerFill .optNo{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:12px;font-weight:800;color:#617084}
+.answerFill .ansBody{display:inline;color:var(--yellow);border-bottom:2px solid var(--yellow-line);padding-bottom:1px}
+.answerFill .ansBody .word,.answerFill .ansBody .phrase{background:transparent!important;border-bottom:none!important;color:inherit!important;padding:0!important}
+.studentMask{border:none;background:var(--red-bg);color:var(--red-deep);border-radius:999px;padding:4px 8px;font-size:11px;display:inline-flex;align-items:center;gap:6px}.studentMask .dots{font-family:"Courier New",monospace;letter-spacing:1px}.studentMask.revealed .dots{font-family:inherit;letter-spacing:0}
+.sectionErrors{margin-top:10px;display:grid;gap:8px}.errorMini{padding:12px 14px;border-left:4px solid #ef9bad;border-radius:10px;background:#fffafb}.errorMeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.studentTag{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;background:var(--red-bg);color:var(--red);font-size:11px;font-weight:800}.qCircle{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#d54861;border:2px solid #efb0bb;font-size:16px;font-weight:800;flex:0 0 auto}.errorBody{margin:0;display:flex;align-items:flex-start;gap:10px;font-size:19px;color:#111827;line-height:1.78;font-weight:800}.locateBtn{border:1px solid #bcd1ff;background:#edf4ff;color:#2f64d6;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:800;white-space:nowrap}.locateBtn:hover{background:#e3edff;border-color:#9fbcf7}
+
+.flowPanel{margin-top:14px;padding:14px 16px;border:1px solid #dce8f2;border-radius:14px;background:#fbfdff}
+.flowTop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.flowTitle{font-size:15px;font-weight:850;color:#1f2d40}
+.flowDesc{margin-top:5px;color:#728095;font-size:12px;line-height:1.7}
+.flowStages{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.flowStage{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;border:1px solid #dfe5ee;background:#fff;color:#708096;font-size:11px;font-weight:750}
+.flowStage.active{border-color:#9fdccc;background:#eefbf7;color:#10856f}
+.flowStage.done{border-color:#b9d9ff;background:#f2f7ff;color:#376db2}
+.flowActions{display:flex;gap:8px;flex-wrap:wrap}
+.flowBtn{border:1px solid #d9e2ec;background:#fff;color:#536275;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:800}
+.flowBtn.primary{border-color:#24c8a4;background:#24c8a4;color:#fff}
+.flowBtn.blue{border-color:#b7ceff;background:#eef4ff;color:#2f64d6}
+.flowCurrent{margin-top:11px;padding:10px 12px;border-radius:11px;background:#f3faf8;color:#344357;font-size:13px;line-height:1.65}
+.flowCurrent b{color:#10283b}
+.section.recommended{box-shadow:inset 4px 0 0 #59b6ff}
+.section.completed{opacity:.96}
+.sectionFlowFooter{margin-top:10px;padding:10px 12px;border-top:1px dashed #e1e7ef;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sectionFlowStatus{font-size:12px;color:#748197}
+.sectionFlowStatus.done{color:#148570;font-weight:800}
+.sectionFlowBtns{display:flex;gap:8px;flex-wrap:wrap}
+.sectionDoneBtn,.sectionNextBtn{border-radius:9px;padding:7px 10px;font-size:12px;font-weight:800}
+.sectionDoneBtn{border:1px solid #9cddcf;background:#f0fbf8;color:#12836d}
+.sectionDoneBtn.done{border-color:#dbe3ec;background:#f7f9fb;color:#768295}
+.sectionNextBtn{border:1px solid #b8cdfc;background:#eef4ff;color:#2f64d6}
+.outputPanel{margin-top:16px}
+.outputPrompt{padding:12px;border-radius:12px;background:#f8fafc;color:#59677b;font-size:13px;line-height:1.75}
+.outputTextarea{width:100%;min-height:112px;margin-top:10px;border:1px solid #d7dfe9;border-radius:12px;padding:12px 14px;resize:vertical;color:#223047;background:#fff;line-height:1.75}
+.outputTextarea:focus{outline:none;border-color:#8acbbd;box-shadow:0 0 0 3px rgba(36,200,164,.10)}
+.outputFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+.outputState{font-size:12px;color:#788598}
+.outputState.done{color:#13816d;font-weight:800}
+
+
+.grammarPanel{margin-top:20px}
+.grammarIntro{margin:6px 0 0;color:#778498;font-size:13px;line-height:1.7}
+.grammarGrid{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.grammarCard{padding:18px 20px;border:1px solid #e2e8f0;border-radius:14px;background:#ffffff}
+.grammarCardHead{display:flex;align-items:flex-start;gap:12px}
+.grammarNo{display:grid;place-items:center;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#eef4ff;color:#3569c8;font-size:13px;font-weight:900}
+.grammarCardTitleRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.grammarCard h3{margin:0;font-size:18px;line-height:1.55;color:#111827;font-weight:800}
+.grammarHeaderTag{font-size:13px;font-weight:800}
+.grammarRule,.grammarNote,.grammarStructure,.grammarMemory,.grammarMistake{margin-top:0;padding:0;background:transparent}
+.grammarNote b{color:#4d5e73}
+.grammarCore{margin-top:12px;padding:13px 15px;border-radius:10px;background:#f7f9fc;font-size:16px;line-height:1.9;color:#111827;font-weight:700}
+.grammarCore code{display:inline;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;font-weight:900;color:#111827;white-space:normal}
+.grammarCoreText{margin-left:10px;color:#111827;font-weight:700}
+
+.grammarTeachingFlow{display:block}
+.grammarTeachingFlow p{margin:0 0 8px}
+.grammarTeachingFlow p:last-child{margin-bottom:0}
+.grammarTeachingFlow strong{font-weight:900;color:#111827}
+
+.grammarAttention{margin-top:10px;padding:11px 13px;border-radius:10px;background:#fff7f8;font-size:15px;line-height:1.8;color:#374151;font-weight:700}
+.grammarAttention b{color:#b2495c;margin-right:6px;font-weight:900}
+.grammarExample{margin-top:12px;padding-top:10px;border-top:1px dashed #d9e4dd;background:transparent;border-left:none;border-radius:0}
+.grammarExample .en{font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.7;color:#374151;font-weight:700}
+.grammarExample .cn{margin-top:4px;color:#5f6b7c;font-size:13px;line-height:1.7;font-weight:600}
+
+@media(max-width:780px){
+.grammarCoreText{display:block;margin-left:0;margin-top:6px}
+}
+
+
+.memoryTabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#f1f4f8;margin-top:12px}
+.memoryTab{border:none;background:transparent;color:#6f7d90;border-radius:9px;padding:8px 16px;font-size:13px;font-weight:800}
+.memoryTab.active{background:#fff;color:#152438;box-shadow:0 2px 8px rgba(20,33,57,.08)}
+.memoryModeTip{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f8fafc;color:#6c798d;font-size:12px;line-height:1.7}
+.memorySection{margin-top:22px}
+.memorySection:first-of-type{margin-top:16px}
+.memorySectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.memorySectionHead h3{margin:0;font-size:17px}
+.memorySectionHead span{color:#8390a1;font-size:12px}
+.memorySectionHeadRight{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.modulePlayBtn{border:1px solid #b9ceff;background:#eef4ff;color:#2f64d6;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.modulePlayBtn:hover{background:#e4edff;border-color:#9ebafa}
+.modulePauseBtn{border:1px solid #d6ddeb;background:#fff;color:#516072;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.modulePauseBtn:hover{background:#f5f7fb;border-color:#bcc7da}
+.outputReviewCard{padding:15px;border:1px solid #e1e7ef;border-radius:14px;background:#fbfcfe}
+.outputReviewCard .outputPrompt{margin:0}
+.grammarQuizOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.grammarQuizOpt{border:1px solid #d9e1eb;background:#fff;border-radius:10px;padding:10px 12px;text-align:left;color:#334155}
+.grammarQuizOpt:hover{border-color:#a8c9ff;background:#f7faff}
+.grammarQuizOpt.correct{border-color:#7ad4bf;background:#eefbf7;color:#117b66}
+.grammarQuizOpt.wrong{border-color:#f0a8b5;background:#fff2f5;color:#b2354b}
+.grammarQuizDone{margin-top:8px;font-size:12px;color:#6d7b90}
+.practiceOutput{margin-top:10px}
+.practiceOutput textarea{width:100%;min-height:100px;border:1px solid #d5dee9;border-radius:11px;padding:11px 12px;resize:vertical;line-height:1.7}
+.practiceOutputFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:760px){.grammarQuizOptions{grid-template-columns:1fr}}
+
+.memory{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff}.memoryHead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.memoryHead h2{margin:0;font-size:20px}.memoryHead p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.65}.memoryStageBtn,.primaryBtn{border:none;background:var(--mint);color:#fff;border-radius:10px;padding:10px 14px;font-weight:800}.smallBtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;color:#536174}.memoryActions{display:flex;gap:8px;flex-wrap:wrap}
+.groupTitle{margin:16px 0 8px;font-size:15px;font-weight:800}.accumGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.accumCard{padding:12px;border:1px solid var(--line);border-radius:14px;background:#fbfcfe}.accumCard b{display:block;font-size:15px;line-height:1.5}.accumCard span{display:block;margin-top:6px;font-size:12px;color:#6c788c;line-height:1.65}.accumWide{grid-column:1/-1}
+.practiceWrap{display:grid;gap:16px}.practiceGroup{padding:14px;border:1px solid var(--line);border-radius:14px;background:#fbfcfe}.practiceGroup h3{margin:0 0 10px;font-size:16px}.practiceItem{padding:12px;border:1px solid #e9edf3;border-radius:12px;background:#fff;margin-top:10px}.practiceItem:first-child{margin-top:0}.practiceCn{font-size:13px;color:#6a7890;line-height:1.6}.practiceCnRow{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}.locateWordBtn{border:1px solid #b9ceff;background:#eef4ff;color:#2f64d6;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:800;cursor:pointer}.locateWordBtn:hover{background:#e4edff;border-color:#9ebafa}.locateWordBtn.active{background:#dfeaff;border-color:#8fb3ff}.accumCardTop{display:flex;align-items:center;justify-content:space-between;gap:10px}.inlineSentencePreview{display:none;margin-top:10px;padding:10px 12px;border:1px solid #cfe0ff;border-radius:12px;background:#f8fbff}.inlineSentencePreview.show{display:block}.inlineSentencePreview b{display:block;font-size:12px;color:#6b7b90;margin-bottom:6px}.inlineSentencePreview .en{font-size:14px;color:#1f2937;line-height:1.7}.inlineSentencePreview .cn{margin-top:8px;font-size:14px;color:#4b5563;line-height:1.7;background:#f7fafc;border-radius:10px;padding:8px 10px}.practiceLabel{font-size:12px;color:#8a95a6;margin-bottom:8px}.spellPanel{position:relative;display:inline-flex;align-items:center;min-height:62px;max-width:100%;padding:10px 16px;border:1px solid #aee7b3;border-radius:15px;background:#ddf9e7;cursor:text;overflow-x:auto;transition:.16s}.spellPanel:focus-within{box-shadow:0 0 0 3px rgba(36,200,164,.10)}.spellChars{display:flex;align-items:flex-end;gap:5px;white-space:nowrap}.spellChar{display:inline-flex;align-items:flex-end;justify-content:center;min-width:28px;height:40px;padding:0 2px 3px;border-bottom:3px solid #111827;font-family:Georgia,"Times New Roman",serif;font-size:31px;line-height:1;color:#111827;text-transform:lowercase}.spellChar.empty{color:transparent}.spellSpace{display:inline-block;width:24px;height:40px}.spellSymbol{display:inline-flex;align-items:flex-start;justify-content:center;min-width:15px;height:40px;padding-top:0;font-family:Georgia,"Times New Roman",serif;font-size:31px;line-height:1;color:#111827}.spellHidden{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:0;bottom:0}.spellPanel.wrongFlash{border-color:#f09eac;background:#fff0f3;animation:shake .24s linear 1}.spellPanel.wrongFlash .spellChar{border-bottom-color:#d54861;color:#b8334a}.spellHint{margin-top:7px;font-size:11px;color:#8b96a7}.masteredCard{padding:12px;border:1px solid var(--line);border-radius:14px;background:#fbfcfe}.masteredCard b{display:block;font-size:15px;line-height:1.5}.masteredCard.forcedReveal b{color:var(--red-deep)}.masteredCard span{display:block;margin-top:6px;font-size:12px;color:#6c788c;line-height:1.65}.masteredMark{display:inline-flex!important;margin:0 0 6px!important;padding:2px 7px;border-radius:999px;background:var(--mint-bg);color:var(--mint-dark)!important;font-size:10px!important;font-weight:800}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.feedback{margin-top:8px;font-size:12px;line-height:1.6}.feedback.ok{color:#127d68}.feedback.bad{color:#b2354b}
+.phraseAnswer{min-height:48px;border:1px dashed #c9d3e1;border-radius:12px;background:#fff;padding:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.placeholder{color:#96a0af;font-size:13px}.phraseBank{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip{border:1px solid #d4dbe6;background:#fff;border-radius:999px;padding:7px 10px;font-size:13px;color:#364355}.chip:hover{border-color:#9edecd;background:#fbfffd}.chip.used{opacity:.42;pointer-events:none}.chip.answer{background:#eefbf7;border-color:#99e1d2}
+.sentenceZh{font-size:13px;color:#6a7890;line-height:1.7;margin-bottom:10px}.sentenceBlankLine{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.9}.blankInput{display:inline-block;min-width:82px;height:34px;border:none;border-bottom:2px solid #cad4e1;background:#fff;border-radius:0;padding:0 6px;font-family:inherit;font-size:17px}.blankInput.short{min-width:64px}.blankInput.correct{border-bottom-color:#6fd1bb;background:#f3fffb}.blankInput.wrong{border-bottom-color:#f3acb9;background:#fff5f7}
+.submitRow{margin-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.scoreBox{font-size:14px;color:#5f6d80;font-weight:700}.emptyMain{padding:56px 30px;text-align:center;border:1px dashed #d8dee8;border-radius:16px;background:#fbfcfe;margin-top:14px}.emptyMain h2{margin:0 0 10px;font-size:20px}.emptyMain p{margin:0 auto;max-width:620px;color:#758095;font-size:13px;line-height:1.8}
+.player{position:fixed;z-index:30;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid #e1e5eb;box-shadow:0 -10px 30px rgba(23,32,51,.06)}.timeline{height:3px;background:#e7ebf0;position:relative}.timeline i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--mint)}.playerInner{max-width:1320px;margin:0 auto;padding:9px 18px 11px;display:grid;grid-template-columns:240px 1fr 210px;gap:14px;align-items:center}.now b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now span{display:block;margin-top:3px;font-size:11px;color:var(--muted)}.controls{display:flex;align-items:center;justify-content:center;gap:8px}.round{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:50%;display:grid;place-items:center;color:#4d5869}.round.primary{width:42px;height:42px;background:var(--mint);color:#fff;border:none;font-size:17px}.rightCtrl{display:flex;align-items:center;justify-content:flex-end;gap:8px}.speed{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 9px;font-size:11px;color:#546174}
+.sheetMask{display:none;position:fixed;z-index:50;inset:0;background:rgba(20,28,40,.26)}.sheetMask.show{display:block}.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -18px 45px rgba(0,0,0,.14);padding:18px 22px 20px;max-height:58vh;overflow:auto}.sheetInner{max-width:820px;margin:0 auto}.sheetTop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.sheetType{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:#f2f6fb;color:#5e6b7e;font-size:12px;font-weight:650}.sheetWord{margin-top:10px;font-size:24px;font-weight:760}.sheetInfo{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:start;margin-top:10px}.sheetInfo b{font-size:13px;color:#617085}.sheetInfo div{font-size:15px;color:#243142;line-height:1.75}.sheetMeaning{font-weight:650}.sheetContext{margin-top:14px;background:#f8fafc;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.75;color:#596579}.sheetActions{display:flex;gap:8px;margin-top:14px}.sheetActions button{flex:1;border-radius:10px;padding:10px 12px;border:1px solid var(--line);background:#fff}.sheetActions .save{background:var(--mint);border-color:var(--mint);color:#fff}
+@media(max-width:980px){.heroRow{flex-direction:column}.progressWrap{width:100%;min-width:0}.playerInner{grid-template-columns:1fr auto 1fr}.accumGrid{grid-template-columns:1fr}.topbar{flex-direction:column;align-items:stretch}}
+@media(max-width:680px){.app{padding:14px 12px 22px}.modeActions{width:100%}.playerInner{grid-template-columns:1fr}.now,.rightCtrl{display:none}.controls{justify-content:space-around}.sheetInfo{grid-template-columns:72px 1fr}.sentenceLine,.sentenceBlankLine{font-size:17px}.sentenceWrap{grid-template-columns:36px minmax(0,1fr)}.sentencePlay{width:30px;height:30px}}
+</style>
+<link rel="stylesheet" href="../assets/theme.css"><link rel="stylesheet" href="../assets/module-theme.css?v=20261209d"><script src="../assets/store.js"></script><script src="../assets/catalog.js"></script><script src="../assets/wordbook.js"></script></head>
+<body data-module="reading">
+<div class="app" id="app">
+  <div class="topbar">
+    <div class="title">
+      <h1>Unit 1 阅读篇章听音精读</h1>
+      <p id="progressSubtitle">学习进度：初中（吴）｜听音理解上下文 → 带入原题答案 → 段落内定位错因 → 日积月累</p>
+    </div>
+    <div class="modeActions">
+      <div class="selectBox"><span>学习进度</span><select id="progressSelect" onchange="switchProgress(this.value)"><option value="wu">初中（吴）</option><option value="zhang">初中（张）</option><option value="liu">初中（刘）</option></select></div>
+      <div class="selectBox"><span>篇章切换</span><select id="passageSelect" onchange="switchPassageBySelect(this.value)"></select></div>
+      <button class="ghost" id="globalTransBtn" onclick="toggleGlobalTrans()">全文译文：关</button>
+      <button class="ghost" id="autoBtn" onclick="toggleAuto()">连续听：关</button>
+    </div>
+  </div>
+
+  <main class="card main">
+    <div class="hero">
+      <div class="heroRow">
+        <div>
+          <h2 id="heroTitle"></h2>
+          <p id="heroDesc"></p>
+        </div>
+        <div class="progressWrap">
+          <div class="progressMeta"><span>本篇精读进度</span><span id="progressText">0 / 0</span></div>
+          <div class="progressBar"><i id="progressBar"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="flowPanel" id="flowPanel"></div>
+    <div id="article"></div>
+    <section class="memory" id="memory"></section>
+  </main>
+</div>
+
+<div class="player">
+  <div class="timeline"><i id="timeline"></i></div>
+  <div class="playerInner">
+    <div class="now"><b id="nowTitle">—</b><span id="nowMeta">—</span></div>
+    <div class="controls">
+      <button class="round" onclick="prevSentence()">⏮</button>
+      <button class="round" onclick="repeatSentence()">↻</button>
+      <button class="round primary" id="playBtn" onclick="togglePlay()">▶</button>
+      <button class="round" onclick="nextSentence()">⏭</button>
+    </div>
+    <div class="rightCtrl">
+      <button class="ghost" onclick="playSentence(state.sentence)">当前句</button>
+      <button class="speed" id="speedBtn" onclick="cycleSpeed()">1.0×</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheetMask" id="sheetMask" onclick="closeSheet(event)">
+  <div class="sheet">
+    <div class="sheetInner">
+      <div class="sheetTop">
+        <div>
+          <div class="sheetType" id="sheetType">单词</div>
+          <div class="sheetWord" id="sheetWord"></div>
+        </div>
+        <button class="ghost" onclick="hideSheet()">关闭</button>
+      </div>
+      <div class="sheetInfo">
+        <b>词义</b><div class="sheetMeaning" id="sheetMeaning"></div>
+        <b>所在原句</b><div id="sheetContext"></div>
+      </div>
+      <div class="sheetActions">
+        <button onclick="speakSheetWord()">🔊 听词 / 短语</button>
+        <button onclick="speakSheetSentence()">🔊 听所在句</button>
+        <button class="save" id="saveWordBtn" onclick="saveCurrentWord()">加入生词本</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const wuPassages=[
+{
+ id:'russia',source:'2026 山西朔州部分学校期中改编',name:'短文填空｜Russia trip',type:'短文填空',wrong:5,
+ desc:'先听懂一次旅行的时间顺序，再带入原题答案，利用句子位置判断动词、形容词、单复数和介词。',
+ goodSentences:[
+  {en:'It was an amazing trip, and we visited many interesting places.',cn:'这是一次令人惊叹的旅行，我们参观了许多有趣的地方。',blanks:['amazing','visited','interesting','places']},
+  {en:"The buildings were red and white, and St. Basil's Cathedral looked like a fairy-tale castle.",cn:'建筑是红白相间的，圣瓦西里大教堂看起来像童话城堡。',blanks:['looked','like','fairy-tale','castle']}
+ ],
+ accumWords:['amazing','went','meaningful','paintings','looked','scenery'],
+ accumPhrases:['went on a trip','visited many interesting places','full of exhibits','looked like','spent time with'],
+ sections:[
+  {title:'开篇｜旅行整体感受',tag:'整体印象',sentences:[['This summer holiday, my family and I went on a trip to Russia.','这个暑假，我和家人去俄罗斯旅行。'],['It was an amazing trip, and we visited many interesting places.','这是一次令人惊叹的旅行，我们参观了许多有趣的地方。']]},
+  {title:'First｜Victory Museum',tag:'第一站',sentences:[['First, we went to the Victory Museum.','首先，我们去了胜利博物馆。'],['It was huge and full of exhibits.','那里很大，里面有许多展品。'],['We saw many old photos and weapons from World War II.','我们看到了许多二战时期的老照片和武器。'],['My parents told me stories about the war, and I learned a lot.','父母给我讲了战争的故事，我学到了很多。'],['It was sad but meaningful.','这段历史令人难过，但很有意义。']]},
+  {title:'Next｜Moscow Metro',tag:'第二站',sentences:[['Next, we took the Moscow Metro.','接着，我们乘坐了莫斯科地铁。'],['The subway stations were beautiful, like underground palaces.','地铁站很漂亮，像地下宫殿。'],['The walls had colorful paintings and mosaics.','墙上有色彩丰富的画作和镶嵌画。'],["My little sister said, 'Wow, it's like a museum!'",'妹妹说：“哇，这里就像一座博物馆！”'],['We took many photos there.','我们在那里拍了很多照片。']]},
+  {title:'Finally｜Red Square',tag:'第三站',sentences:[['Finally, we visited Red Square.','最后，我们参观了红场。'],['It was very big and famous.','那里非常大，也很有名。'],["The buildings were red and white, and St. Basil's Cathedral looked like a fairy-tale castle.",'建筑是红白相间的，圣瓦西里大教堂看起来像童话城堡。'],['We walked around and bought something interesting.','我们四处走了走，还买了一些有趣的东西。']]},
+  {title:'结尾｜旅行收获',tag:'总结',sentences:[['This trip was wonderful.','这次旅行很棒。'],['I learned about history, saw beautiful scenery, and spent time with my family.','我了解了历史、欣赏了美丽的风景，也和家人共度了时光。'],['I hope we can travel again next year.','我希望明年我们还能再次旅行。']]}
+ ],
+ vocab:{amazing:'令人惊叹的',exhibits:'展品',weapons:'武器',went:'去；go 的过去式',meaningful:'有意义的',paintings:'画作；绘画作品',mosaics:'镶嵌画',like:'像；如同',looked:'看起来；look 的过去式',scenery:'风景',visited:'参观；游览'},
+ phrases:{'went on a trip':'去旅行','visited many interesting places':'参观了许多有趣的地方','full of exhibits':'满是展品','learned a lot':'学到了很多','took the Moscow Metro':'乘坐莫斯科地铁','looked like':'看起来像','took many photos':'拍了很多照片','walked around':'四处走动','spent time with':'和……共度时光'},
+ focus:['went','meaningful','paintings','like','looked'],focusPhrases:['looked like','spent time with'],
+ blanks:[
+  {q:'17',section:0,sentence:1,answer:'amazing'},
+  {q:'18',section:1,sentence:0,answer:'went',student:'looked'},
+  {q:'19',section:1,sentence:3,answer:'My'},
+  {q:'20',section:1,sentence:4,answer:'meaningful',student:'meaning'},
+  {q:'21',section:2,sentence:0,answer:'took'},
+  {q:'22',section:2,sentence:2,answer:'paintings',student:'painting'},
+  {q:'23',section:2,sentence:3,answer:'like',student:'likes'},
+  {q:'24',section:3,sentence:0,answer:'Finally'},
+  {q:'25',section:3,sentence:2,answer:'looked',student:'went'},
+  {q:'26',section:4,sentence:1,answer:'scenery'}
+ ],
+ errors:[
+  {q:'18',student:'looked',correct:'went',section:1,sentence:0,point:'一般过去时 + go to + 地点',tip:'go to + 地点表示“去某地”；本文叙述过去经历，用 went。looked 不能直接接地点表示“去”。'},
+  {q:'20',student:'meaning',correct:'meaningful',section:1,sentence:4,point:'形容词作表语 + 并列结构',tip:'sad 后面与 but 并列的也应是形容词；这里要用 meaningful 描述这次经历“有意义”。'},
+  {q:'22',student:'painting',correct:'paintings',section:2,sentence:2,point:'可数名词复数 + 并列一致',tip:'paintings 与 mosaics 并列，表示墙上有多幅画作，因此要用复数形式 paintings。'},
+  {q:'23',student:'likes',correct:'like',section:2,sentence:3,point:'介词 like 表示“像”',tip:'这里的 like 表示“像……一样”，作介词使用，不随主语变化；likes 是动词形式。'},
+  {q:'25',student:'went',correct:'looked',section:3,sentence:2,point:'look like 描述外观',tip:'句子在描述教堂的外观，表示“看起来像”，应使用 looked like，而不是 went like。'}
+ ]
+},
+{
+ id:'nanjing',source:'2026 山东济南月考',name:'语法填空｜Nanjing trip',type:'语法填空',wrong:2,
+ desc:'听懂三天行程和句间因果，再带入原题答案，重点修正反身代词与连接词。',
+ goodSentences:[
+  {en:'We really enjoyed ourselves that day.',cn:'那天我们玩得非常开心。',blanks:['enjoyed','ourselves']},
+  {en:"He gave us three raincoats, so we didn't get wet.",cn:'他给了我们三件雨衣，所以我们没有淋湿。',blanks:['raincoats','so','wet']}
+ ],
+ accumWords:['sunny','especially','ourselves','bored','so','enjoyable'],
+ accumPhrases:['with my parents','ate up all the food','enjoyed ourselves','took our breath away',"didn't get wet"],
+ sections:[
+  {title:'开篇｜三天南京之旅',tag:'背景',sentences:[['Last week I went to Nanjing, the capital of Jiangsu Province, with my parents.','上周我和父母去了江苏省省会南京。'],['We stayed there for three days.','我们在那里待了三天。']]},
+  {title:'Day 1｜晴天与美食',tag:'第一天',sentences:[['The weather was sunny on the first day.','第一天天气晴朗。'],['We went to the Sun Yat-sen Mausoleum and Xuanwu Lake.','我们去了中山陵和玄武湖。'],['They were fantastic.','那里非常棒。'],['At noon, we had lunch in a famous restaurant.','中午，我们在一家有名的餐馆吃午饭。'],['We were so hungry that we ate up all the food.','我们太饿了，所以把食物全吃光了。'],['Everything was very delicious, especially Nanjing salted duck.','所有食物都很美味，尤其是南京盐水鸭。'],['We really enjoyed ourselves that day.','那天我们玩得非常开心。']]},
+  {title:'Day 2｜雨天中的帮助',tag:'第二天',sentences:[['The next day it was rainy.','第二天下雨了。'],['We felt bored staying in the hotel.','待在酒店里让我们感到无聊。'],['So we went to visit the Nanjing Yangtze River Bridge.','所以我们去参观了南京长江大桥。'],['It just took our breath away.','它美得让我们惊叹不已。'],['There were too many people there.','那里人很多。'],["We didn't bring our umbrellas, but luckily, a kind young man helped us.",'我们没带伞，但幸运的是，一位好心的年轻人帮助了我们。'],["He gave us three raincoats, so we didn't get wet.",'他给了我们三件雨衣，所以我们没有淋湿。']]},
+  {title:'Day 3｜雨停后返程',tag:'第三天',sentences:[['On the third day, the rain stopped, but the weather was a little colder than that of the day before.','第三天雨停了，但天气比前一天稍冷。'],['We went to a big supermarket.','我们去了一家大超市。'],['I bought some gifts for my grandparents and my friends, but nothing for myself.','我给祖父母和朋友买了礼物，但没有给自己买。'],['In the afternoon, we flew home.','下午我们乘飞机回家。']]},
+  {title:'结尾｜总体感受',tag:'总结',sentences:[['I had a good time in Nanjing.','我在南京玩得很开心。'],['I think it was an enjoyable trip.','我觉得这是一次愉快的旅行。']]}
+ ],
+ vocab:{capital:'省会；首都',fantastic:'极好的',especially:'尤其；特别',ourselves:'我们自己；与 We 对应的反身代词',bored:'感到无聊的',raincoat:'雨衣',so:'所以；表示结果',stopped:'停止',enjoyable:'令人愉快的',parents:'父母',sunny:'晴朗的'},
+ phrases:{'with my parents':'和父母一起','ate up all the food':'把食物都吃光了','enjoyed ourselves':'玩得很开心','took our breath away':'美得令人惊叹不已',"didn't get wet":'没有淋湿','flew home':'飞回家'},
+ focus:['ourselves','so'],focusPhrases:['enjoyed ourselves','took our breath away',"didn't get wet"],
+ blanks:[
+  {q:'16',section:1,sentence:0,answer:'sunny'},
+  {q:'17',section:1,sentence:4,answer:'ate'},
+  {q:'18',section:1,sentence:5,answer:'especially'},
+  {q:'19',section:1,sentence:6,answer:'ourselves',student:'us'},
+  {q:'20',section:2,sentence:1,answer:'bored'},
+  {q:'21',section:2,sentence:3,answer:'away'},
+  {q:'22',section:2,sentence:6,answer:'so',student:'but'},
+  {q:'23',section:3,sentence:0,answer:'stopped'},
+  {q:'24',section:3,sentence:2,answer:'nothing'},
+  {q:'25',section:4,sentence:1,answer:'an'}
+ ],
+ errors:[
+  {q:'19',student:'us',correct:'ourselves',section:1,sentence:6,point:'enjoy oneself + 反身代词',tip:'主语是 We，动作回到主语自身，要用与 We 对应的反身代词 ourselves；us 只是普通宾格。'},
+  {q:'22',student:'but',correct:'so',section:2,sentence:6,point:'so 表结果；but 表转折',tip:'“给雨衣”带来“没有淋湿”的结果，是因果结果关系，因此用 so，不用 but。'}
+ ]
+},
+{
+ id:'revisit',source:'2026 浙江金华四校联考期中',name:'阅读还原｜Revisit familiar places',type:'六选五',wrong:2,
+ desc:'听清每段中心和论证链，再带回原题答案，弄清每个选项到底该放在哪里。',
+ goodSentences:[
+  {en:'Being with loved ones makes their vacation more meaningful.',cn:'和所爱的人在一起，会让假期更有意义。',blanks:['loved','ones','meaningful']},
+  {en:'With no worries there, they can enjoy themselves.',cn:'在那里没有担忧，他们就能尽情享受。',blanks:['worries','enjoy','themselves']}
+ ],
+ accumWords:['revisit','explore','instead','familiar','worries','relaxing'],
+ accumPhrases:['instead of','more likely to','happy memories','feel safe and relaxed','know what to expect'],
+ sections:[
+  {title:'导入｜为什么有人愿意重游？',tag:'提出问题',sentences:[['The world is full of exciting places to explore.','世界上有很多令人兴奋、值得探索的地方。'],['Yet, many people choose to revisit instead of trying somewhere new.','然而，很多人却选择重游旧地，而不是去新的地方。'],['Do you know why?','你知道为什么吗？']]},
+  {title:'Reason 1｜family and friends',tag:'亲友',sentences:[['First, family and friends are an important reason.','首先，家人和朋友是一个重要原因。'],["When people have family members or friends living in another place, they're more likely to spend their vacation time there.",'当家人或朋友住在另一个地方时，人们更可能把假期花在那里。'],["They can catch up on each other's lives, share stories and laugh together.",'他们可以聊聊彼此近况、分享故事并一起欢笑。'],['Being with loved ones makes their vacation more meaningful.','和所爱的人在一起，会让假期更有意义。']]},
+  {title:'Reason 2｜happy memories',tag:'快乐回忆',sentences:[['Second, happy memories bring people back to places they know.','第二，快乐的回忆会把人带回熟悉的地方。'],['If a past trip was special, travelers often want to experience it again.','如果过去的一次旅行很特别，旅行者往往会想再次体验。'],['For example, older travelers enjoy revisiting places they first explored when they were young.','例如，年长的旅行者喜欢重游年轻时第一次去过的地方。'],['These familiar places can remind them of happy moments from their past.','这些熟悉的地方会让他们想起过去的快乐时光。']]},
+  {title:'Reason 3｜safe and relaxed',tag:'熟悉与放松',sentences:[["Third, it's important to feel safe and relaxed.",'第三，感到安全和放松很重要。'],['When people step into new places, some may feel anxious.','当人们走进陌生的新地方时，有些人会感到焦虑。'],['However, in familiar places, they already know what to expect.','然而，在熟悉的地方，他们已经知道可能会遇到什么。'],['With no worries there, they can enjoy themselves.','在那里没有担忧，他们就能尽情享受。'],['This is why visiting familiar places is relaxing.','这就是为什么去熟悉的地方会让人放松。']]},
+  {title:'结尾｜作者建议',tag:'总结',sentences:[['Next time you want to find peace and joy during your vacation, why not try revisiting familiar places?','下次假期想寻找平静与快乐时，为什么不试试重游熟悉的地方呢？']]}
+ ],
+ vocab:{revisit:'再次去；重游',explore:'探索',instead:'而不是；代替',meaningful:'有意义的',memories:'回忆',familiar:'熟悉的',anxious:'焦虑的',expect:'预料；预期',worries:'担忧；烦恼',relaxing:'令人放松的'},
+ phrases:{'full of exciting places':'充满令人兴奋的地方','choose to revisit':'选择重游','instead of':'而不是','more likely to':'更有可能','catch up on':'了解彼此近况','share stories':'分享故事','happy memories':'快乐回忆','feel safe and relaxed':'感到安全和放松','know what to expect':'知道会遇到什么','With no worries':'没有担忧','enjoy themselves':'尽情享受'},
+ focus:['revisit','memories','familiar','anxious','worries','relaxing'],focusPhrases:['instead of','happy memories','feel safe and relaxed','know what to expect','With no worries','enjoy themselves'],
+ blanks:[
+  {q:'27',section:0,sentence:2,answer:'Do you know why?',option:'A'},
+  {q:'28',section:1,sentence:3,answer:'Being with loved ones makes their vacation more meaningful.',option:'E'},
+  {q:'29',section:2,sentence:1,answer:'If a past trip was special, travelers often want to experience it again.',option:'D',student:'B'},
+  {q:'30',section:3,sentence:0,answer:"Third, it's important to feel safe and relaxed.",option:'C'},
+  {q:'31',section:3,sentence:3,answer:'With no worries there, they can enjoy themselves.',option:'F',student:'D'}
+ ],
+ errors:[
+  {q:'29',student:'B',correct:'D',section:2,sentence:1,point:'段落中心 + 举例关系',tip:'第 29 题所在段在讲 happy memories。后面有 For example 举例，所以前一句应先概括“过去旅行特别，旅行者想再次体验”，对应 D。B 不承接这段中心，是多余项。'},
+  {q:'31',student:'D',correct:'F',section:3,sentence:3,point:'因果链 + 选项归位',tip:'这一段逻辑是 familiar → know what to expect → no worries → relaxing，所以第 31 题应选 F。你错选的 D 实际应归到上一段 happy memories。'}
+ ]
+}
+];
+
+
+const sharedNewPassages=[
+{
+ id:'luoyang3day',source:'2026 河南洛阳伊滨期末',name:'阅读理解｜My 3-Day Trip in Luoyang',type:'阅读理解',wrong:0,
+ desc:'按三天行程听懂地点、活动和感受，重点积累旅行叙事中的时间顺序、文化体验和景物描写。',
+ goodSentences:[
+  {en:"I rented hanfu on Minzhu Street right away—wearing it felt like time traveling!",cn:'我立刻在民主街租了汉服——穿上它感觉像穿越了时空！',blanks:['rented','right','away','felt','like']},
+  {en:"The high mountains and beautiful clouds looked like a natural painting—it took my breath away!",cn:'高山和美丽的云海像一幅天然画卷——美得让我惊叹不已！',blanks:['looked','like','natural','took','breath']}
+ ],
+ accumWords:['ancient','heritage','charm','challenge','hike','experience'],
+ accumPhrases:['head for','right away','be great for','cultural heritage','take my breath away'],
+ sections:[
+  {title:'开篇｜分享洛阳三日游',tag:'背景',sentences:[
+   ["@ travellerblog I'm from Guangdong. These days I'm travelling happily in Henan with my parents.",'@travellerblog 我来自广东。这些天我正和父母在河南愉快旅行。'],
+   ["I'd like to share my 3-day trip in Luoyang here today.",'今天我想在这里和大家分享我的洛阳三日游。']
+  ]},
+  {title:'December 2nd｜古都初体验',tag:'第一天',sentences:[
+   ['I headed for Luoyang, an ancient capital.','我前往洛阳——一座古都。'],
+   ['I rented hanfu on Minzhu Street right away—wearing it felt like time traveling!','我立刻在民主街租了汉服——穿上它感觉像穿越了时空！'],
+   ['In the morning, I visited the White Horse Temple.','上午，我参观了白马寺。'],
+   ['Its red walls and old buildings were great for photos.','它的红墙和古建筑非常适合拍照。'],
+   ['In the afternoon, the Sui-Tang Dynasties Grand Canal Cultural Museum helped me see why Luoyang was a key transport center in history.','下午，隋唐大运河文化博物馆让我明白洛阳为什么在历史上是重要的交通中心。']
+  ]},
+  {title:'December 3rd｜文化遗产体验',tag:'第二天',sentences:[
+   ['On the second day, I visited the Longmen Grottoes.','第二天，我参观了龙门石窟。'],
+   ['Its huge statues, with stories of ancient art and beliefs, left me surprised.','那里巨大的雕塑承载着古代艺术与信仰的故事，让我十分惊讶。'],
+   ["They're a fantastic cultural heritage!",'它们是非常精彩的文化遗产！'],
+   ["In the afternoon, I enjoyed Luoyi Ancient City's charm and tried many cultural heritage activities.",'下午，我感受了洛邑古城的魅力，还体验了许多非遗活动。'],
+   ['At night, the underwater dance at Jiuzhou Pool mixed traditional beauty with modern art perfectly!','晚上，九洲池的水下舞蹈把传统之美与现代艺术完美融合。']
+  ]},
+  {title:'December 4th｜老君山云海',tag:'第三天',sentences:[
+   ['On the last day, I challenged myself to hike Laojun Mountain.','最后一天，我挑战自己徒步登老君山。'],
+   ['When I climbed higher, a sea of clouds appeared.','当我继续向高处攀登时，一片云海出现了。'],
+   ['The high mountains and beautiful clouds looked like a natural painting—it took my breath away!','高山与美丽的云海像一幅天然画卷——美得让我惊叹不已！']
+  ]},
+  {title:'结尾｜旅行感受',tag:'总结',sentences:[
+   ['Luoyang mixes history, culture and natural beauty well, giving me a happy experience.','洛阳很好地融合了历史、文化和自然之美，给了我一次愉快的体验。'],
+   ['I hope more people can visit this lovely city and feel its special beauty!','我希望更多人能来到这座美丽的城市，感受它独特的魅力！']
+  ]},
+  {title:'阅读理解｜17—20',tag:'答案定位',sentences:[
+   ['What do we know about the writer?','关于作者，我们能知道什么？'],
+   ['He is a traveler from the South of China.','他是一位来自中国南方的旅行者。'],
+   ['What made the writer surprised at the Longmen Grottoes?','龙门石窟的什么让作者感到惊讶？'],
+   ['The huge statues with ancient stories.','带有古老故事的巨大雕塑。'],
+   ["Which comment is the closest to the writer's feeling about the holiday?",'哪一条评论最接近作者对这次假期的感受？'],
+   ['It was such an exciting holiday!','这是一次多么令人兴奋的假期！'],
+   ["What is the writer's purpose in writing this passage?",'作者写这篇文章的目的是什么？'],
+   ['To share his happy 3-day trip in Luoyang.','分享他愉快的洛阳三日游。']
+  ]}
+ ],
+ vocab:{ancient:'古老的；古代的',heritage:'遗产',charm:'魅力',challenge:'挑战',hike:'徒步；远足',experience:'经历；体验',rent:'租用',statues:'雕塑；雕像',beliefs:'信仰',traditional:'传统的',natural:'自然的',transport:'交通运输',surprised:'感到惊讶的'},
+ phrases:{'head for':'前往','right away':'立刻；马上','feel like':'感觉像','be great for':'非常适合','cultural heritage':'文化遗产','mix traditional beauty with modern art':'把传统美与现代艺术融合','challenge myself to':'挑战自己去……','a sea of clouds':'一片云海','look like':'看起来像','take my breath away':'令我惊叹不已'},
+ focus:['ancient','heritage','charm','challenge','hike','natural'],focusPhrases:['right away','cultural heritage','a sea of clouds','look like','take my breath away'],
+ blanks:[
+  {q:'17',section:5,sentence:1,answer:'He is a traveler from the South of China.',option:'A'},
+  {q:'18',section:5,sentence:3,answer:'The huge statues with ancient stories.',option:'D'},
+  {q:'19',section:5,sentence:5,answer:'It was such an exciting holiday!',option:'C'},
+  {q:'20',section:5,sentence:7,answer:'To share his happy 3-day trip in Luoyang.',option:'B'}
+ ],
+ errors:[]
+},
+{
+ id:'egyptdream',source:'2026 湖南长沙周南教育集团期中改编',name:'语法填空｜Dream trip to Egypt',type:'语法填空',wrong:0,
+ desc:'围绕“为梦想旅行攒钱”的故事听懂因果与坚持过程，同时复习动词时态、非谓语、代词、介词、冠词和副词。',
+ goodSentences:[
+  {en:'No matter how hard it gets, my dream trip is more important than snacks or toys.',cn:'无论多难，我的梦想旅行都比零食或玩具更重要。',blanks:['No','matter','how','important','than']},
+  {en:'When I saw the Pyramids standing tall in the sun, their beauty took my breath away.',cn:'当我看到金字塔高高矗立在阳光下时，它们的美让我惊叹不已。',blanks:['saw','standing','took','breath','away']}
+ ],
+ accumWords:['treasures','budget','perfectly','surprised','unforgettable','easily'],
+ accumPhrases:['go over our budget','save money','be ready to do','keep going','take my breath away'],
+ sections:[
+  {title:'开篇｜埃及梦想',tag:'起因',sentences:[
+   ['Do you want to go to Egypt?','你想去埃及吗？'],
+   ['Years ago, I wanted to see one of the ancient treasures in Egypt, the Pyramids, so I asked my mother if we could go to Egypt for a holiday.','几年前，我想去看埃及的古代珍宝之一——金字塔，于是问妈妈我们能不能去埃及度假。']
+  ]},
+  {title:'Money problem｜预算不够',tag:'现实困难',sentences:[
+   ['My mother thought for a moment and said, “It’s a wonderful idea, but we don’t have enough money now. It goes over our budget.”','妈妈想了一会儿，说：“这是个好主意，但我们现在没有足够的钱，超出预算了。”'],
+   ['I didn’t think for long.','我没有犹豫太久。'],
+   ['“That’s fine. I’ll use my own money,” I said.','“没关系，我用自己的钱。”我说。']
+  ]},
+  {title:'Saving plan｜为梦想攒钱',tag:'坚持',sentences:[
+   ['I decided to save money and planned perfectly.','我决定攒钱，并认真做好计划。'],
+   ['I was always ready to do housework like cleaning the bathroom.','我总是愿意做家务，比如打扫浴室。'],
+   ['I also helped my neighbors in the community to get money.','我还帮助社区里的邻居做事挣钱。'],
+   ['Sometimes the work was so hard that I often felt tired.','有时工作太辛苦了，以至于我常常感到疲惫。'],
+   ['And there were moments I wanted to stop or spend the money.','也有些时候，我想停下来，或者把钱花掉。'],
+   ['But I told myself, “Keep going. No matter how hard it gets, my dream trip is more important than snacks or toys.”','但我告诉自己：“坚持下去。无论多难，我的梦想旅行都比零食或玩具更重要。”']
+  ]},
+  {title:'Three and a half years later｜终于攒够',tag:'成果',sentences:[
+   ['After three and a half years of hard work, I saved 6,500 yuan.','经过三年半的努力，我攒下了6500元。'],
+   ['Everyone in my family was very surprised.','家里每个人都非常惊讶。'],
+   ['No one believed that I could do it.','没有人相信我真的能做到。']
+  ]},
+  {title:'Finally｜梦想成真',tag:'旅行',sentences:[
+   ['Finally, the big day came!','终于，重要的那一天到了！'],
+   ['When I saw the Pyramids standing tall in the sun, their beauty took my breath away.','当我看到金字塔高高矗立在阳光下时，它们的美让我惊叹不已。'],
+   ['I kept taking photos and couldn’t wait to share every amazing landscape with my parents.','我不停地拍照，迫不及待想和父母分享每一处令人惊叹的风景。'],
+   ['What an unforgettable trip!','这是一次多么难忘的旅行！']
+  ]},
+  {title:'结尾｜梦想需要行动',tag:'感悟',sentences:[
+   ['Every time I think of this trip, I realize dreams don’t come true easily.','每次想起这次旅行，我都意识到梦想不会轻易实现。'],
+   ['You have to work hard for them.','你必须为梦想努力。'],
+   ['Believe in yourself and keep going.','相信自己，坚持下去。'],
+   ['Then you can make your dreams come true!','这样你就能让梦想成真！']
+  ]}
+ ],
+ vocab:{treasures:'珍宝',budget:'预算',perfectly:'完美地；很好地',surprised:'感到惊讶的',unforgettable:'难忘的',easily:'容易地；轻易地',community:'社区',landscape:'风景',pyramids:'金字塔',dream:'梦想'},
+ phrases:{'go over our budget':'超出我们的预算','save money':'攒钱','be ready to do':'准备好／愿意做……','keep going':'坚持下去','no matter how':'无论多么','take my breath away':'令我惊叹不已','cannot wait to':'迫不及待去……','share with':'与……分享','come true':'实现','believe in yourself':'相信自己'},
+ focus:['thought','perfectly','surprised','unforgettable','easily'],focusPhrases:['save money','be ready to do','keep going','take my breath away','come true'],
+ blanks:[
+  {q:'21',section:1,sentence:0,answer:'thought'},
+  {q:'22',section:2,sentence:0,answer:'perfectly'},
+  {q:'23',section:2,sentence:1,answer:'to do'},
+  {q:'24',section:2,sentence:3,answer:'that'},
+  {q:'25',section:2,sentence:5,answer:'going'},
+  {q:'26',section:3,sentence:1,answer:'surprised'},
+  {q:'27',section:4,sentence:1,answer:'my'},
+  {q:'28',section:4,sentence:2,answer:'with'},
+  {q:'29',section:4,sentence:3,answer:'an'},
+  {q:'30',section:5,sentence:0,answer:'easily'}
+ ],
+ errors:[]
+}
+];
+
+
+const wuTaskPassage={
+ id:'newfashiontravel',source:'2026 山东青岛市北期中',name:'任务型阅读｜The New Fashion of Travel',type:'任务型阅读',wrong:0,
+ desc:'围绕三种新型旅行方式进行听读精读，训练关键信息提取、代词指代、句子翻译和开放表达。',
+ goodSentences:[
+  {en:'Travel used to be about sightseeing, but now it is about experiences.',cn:'过去旅行主要是观光，但现在旅行更注重体验。',blanks:['used','to','sightseeing','experiences']},
+  {en:'Each seal reminds them of a beautiful memory.',cn:'每一枚印章都会让他们想起一段美好的回忆。',blanks:['Each','seal','reminds','beautiful','memory']}
+ ],
+ accumWords:['sightseeing','experiences','crowded','meaningful','collection','memory'],
+ accumPhrases:['used to be','as many places as they can','less popular places','remind them of','come back to life'],
+ sections:[
+  {title:'开篇｜旅行方式正在变化',tag:'总述',sentences:[
+   ['Travel used to be about sightseeing, but now it is about experiences.','过去旅行主要是观光，但现在旅行更注重体验。'],
+   ['Nowadays, there are a lot of new ways to travel.','如今，有很多新的旅行方式。'],
+   ['They can bring people fantastic experiences.','这些旅行方式能给人们带来很棒的体验。']
+  ]},
+  {title:'Way 1｜Military-style travel',tag:'特种兵式旅行',sentences:[
+   ['“Military-style travel” is one of the most popular travel ways among Chinese college students.','“特种兵式旅行”是中国大学生中最受欢迎的旅行方式之一。'],
+   ['They spend a little money traveling to as many places as they can, without enough rest or sleep.','他们花较少的钱，尽可能去更多地方旅行，却没有足够的休息和睡眠。'],
+   ['For example, a young man called Nan Duoduo climbed the Five Great Mountains in China within only five days.','例如，一位名叫南多多的年轻人在短短五天内爬完了中国五岳。']
+  ]},
+  {title:'Way 2｜Reverse travel',tag:'反向旅行',sentences:[
+   ['“Reverse travel” is a new fashion among young Chinese travelers.','“反向旅行”是中国年轻旅行者中的一种新潮流。'],
+   ['“A man moved 1 meter every 10 minutes on Mount Huangshan” became a hot topic on the Internet during last year’s National Day holiday.','“一名男子在黄山每10分钟移动1米”成为去年国庆假期的网络热门话题。'],
+   ['More and more people don’t want to go to those famous places on holiday because they are too crowded.','越来越多的人假期不想去那些著名景点，因为那些地方太拥挤了。'],
+   ['They like to spend their time in less popular places to make themselves relaxed.','他们更愿意把时间花在没那么热门的地方，让自己放松下来。']
+  ]},
+  {title:'Way 3｜Seal-collecting travel',tag:'集章旅行',sentences:[
+   ['“Seal-collecting travel” means tourists collect seals while traveling.','“集章旅行”指游客在旅行过程中收集印章。'],
+   ['It’s really special and meaningful.','这种方式很特别，也很有意义。'],
+   ['People usually collect seals from places of interest, shops, and other places.','人们通常会在名胜景点、商店以及其他地方收集印章。'],
+   ['Each seal reminds them of a beautiful memory.','每一枚印章都会让他们想起一段美好的回忆。'],
+   ['Every time they open their collection, those special moments come back to life.','每当他们打开自己的收藏，那些特别的时刻就会再次鲜活起来。']
+  ]},
+  {title:'结尾｜选择自己的旅行方式',tag:'总结',sentences:[
+   ['The winter vacation is coming soon.','寒假很快就要到了。'],
+   ['Do you have any travel plans?','你有旅行计划吗？'],
+   ['Choose your favourite way to travel and start a wonderful journey with your family!','选择你最喜欢的旅行方式，和家人开启一段精彩的旅程吧！']
+  ]},
+  {title:'任务型阅读｜20—24',tag:'答案定位',sentences:[
+   ['What kind of people like “military-style travel” most?','什么样的人最喜欢“特种兵式旅行”？'],
+   ['Chinese college students.','中国大学生。'],
+   ['What does the underlined word “they” refer to?','画线词 they 指代什么？'],
+   ['Those famous places.','那些著名景点。'],
+   ['Translate the underlined sentence (A) into Chinese.','把画线句（A）翻译成汉语。'],
+   ['过去旅行主要是观光，但现在旅行更注重体验。','过去旅行主要是观光，但现在旅行更注重体验。'],
+   ['Where do people collect seals during “seal-collecting travel”?','在“集章旅行”中，人们在哪里收集印章？'],
+   ['From places of interest, shops, and other places.','在名胜景点、商店以及其他地方。'],
+   ['Which of the three travel ways do you like? Why?','这三种旅行方式中，你喜欢哪一种？为什么？'],
+   ['Open answer: choose one travel way and give a reason.','开放作答：选择一种旅行方式，并说明理由。']
+  ]}
+ ],
+ vocab:{sightseeing:'观光；游览',experiences:'体验；经历',crowded:'拥挤的',meaningful:'有意义的',collection:'收藏；收藏品',memory:'回忆',fashion:'时尚；潮流',popular:'受欢迎的',relaxed:'放松的',seal:'印章',tourists:'游客'},
+ phrases:{'used to be':'过去曾经是','as many places as they can':'尽可能多的地方','without enough rest or sleep':'没有足够的休息或睡眠','less popular places':'不那么热门的地方','make themselves relaxed':'让自己放松','remind them of':'使他们想起','come back to life':'再次鲜活起来','places of interest':'名胜景点'},
+ focus:['sightseeing','experiences','crowded','meaningful','collection','memory'],focusPhrases:['used to be','less popular places','remind them of','come back to life'],
+ blanks:[
+  {q:'20',section:5,sentence:1,answer:'Chinese college students.'},
+  {q:'21',section:5,sentence:3,answer:'Those famous places.'},
+  {q:'22',section:5,sentence:5,answer:'过去旅行主要是观光，但现在旅行更注重体验。'},
+  {q:'23',section:5,sentence:7,answer:'From places of interest, shops, and other places.'}
+ ],
+ errors:[]
+};
+
+
+const liuDialoguePassage={
+ id:'peterdailyroutines',
+ source:'2026 江西南昌期末',
+ name:"补全对话｜Peter's daily routines",
+ type:'补全对话',
+ wrong:0,
+ desc:'围绕 Peter 的一天进行听读精读，重点理解时间顺序、日常活动以及问句与答句之间的对应关系。',
+ goodSentences:[
+  {en:'When do you usually get up?',cn:'你通常什么时候起床？',blanks:['When','usually','get','up']},
+  {en:'I do my homework at about five thirty, and I eat dinner at 7:00.',cn:'我大约五点半做作业，七点吃晚饭。',blanks:['do','homework','about','eat','dinner']}
+ ],
+ accumWords:['reporter','routine','usually','breakfast','afternoon','delicious'],
+ accumPhrases:['get up','eat breakfast','go to school','half past seven','do my homework','go to bed'],
+ sections:[
+  {title:'开篇｜采访 Peter 的一天',tag:'情境',sentences:[
+   ["Chen Jie is a school reporter, and she wants to know something about Peter's daily routines.",'陈洁是一名校园记者，她想了解 Peter 的日常安排。'],
+   ["Chen Jie: Hello, Peter. I want to know about your day.",'陈洁：你好，Peter。我想了解一下你的一天。'],
+   ['Peter: OK.','Peter：好的。']
+  ]},
+  {title:'Morning｜起床与早餐',tag:'早晨',sentences:[
+   ['Chen Jie: When do you usually get up?','陈洁：你通常什么时候起床？'],
+   ['Peter: Usually at 6:00. Then I run at 6:20.','Peter：通常六点起床。然后我六点二十分跑步。'],
+   ['Chen Jie: Then what time do you eat breakfast?','陈洁：那么你几点吃早餐？'],
+   ['Peter: Breakfast? At about seven. And I go to school at half past seven.','Peter：早餐？大约七点。我七点半去上学。']
+  ]},
+  {title:'School｜课程与午餐',tag:'在校',sentences:[
+   ['Chen Jie: How many classes do you have in the morning?','陈洁：你上午有几节课？'],
+   ['Peter: I have four classes in the morning, and three in the afternoon.','Peter：我上午有四节课，下午有三节课。'],
+   ['Chen Jie: Do you usually eat lunch at school or at home?','陈洁：你通常在学校吃午饭还是在家吃？'],
+   ["Peter: At school, of course. I like the food here. It's delicious.",'Peter：当然在学校。我喜欢这里的食物，很美味。']
+  ]},
+  {title:'After school｜放学后的安排',tag:'晚上',sentences:[
+   ['Chen Jie: What do you do after school?','陈洁：你放学后做什么？'],
+   ['Peter: I do my homework at about five thirty, and I eat dinner at 7:00. Then I go to bed at 9:00.','Peter：我大约五点半做作业，七点吃晚饭，然后九点上床睡觉。'],
+   ["Chen Jie: Early to bed, early to rise! That's great!",'陈洁：早睡早起！真不错！']
+  ]}
+ ],
+ questionMarks:[
+  {q:'11',section:1,sentence:0},
+  {q:'12',section:1,sentence:2},
+  {q:'13',section:2,sentence:0},
+  {q:'14',section:2,sentence:2},
+  {q:'15',section:3,sentence:2}
+ ],
+ vocab:{
+  reporter:'记者',
+  routine:'日常安排；日常惯例',
+  routines:'日常安排；日常惯例',
+  usually:'通常',
+  breakfast:'早餐',
+  afternoon:'下午',
+  delicious:'美味的',
+  exercise:'锻炼；运动',
+  morning:'早晨；上午',
+  homework:'家庭作业',
+  dinner:'晚餐',
+  school:'学校',
+  classes:'课程；课',
+  early:'早的；早早地'
+ },
+ phrases:{
+  'get up':'起床',
+  'eat breakfast':'吃早餐',
+  'go to school':'去上学',
+  'half past seven':'七点半',
+  'in the morning':'在上午',
+  'in the afternoon':'在下午',
+  'at school':'在学校',
+  'do my homework':'做我的家庭作业',
+  'eat dinner':'吃晚饭',
+  'go to bed':'上床睡觉',
+  'early to bed, early to rise':'早睡早起'
+ },
+ focus:['usually','breakfast','afternoon','delicious','homework','dinner'],
+ focusPhrases:['get up','eat breakfast','go to school','half past seven','do my homework','go to bed'],
+ blanks:[],
+ errors:[]
+};
+
+
+const liuGrandpaPassage={
+ id:'liugrandpa',source:'2026 陕西西安西光中学教育集团期末',name:"阅读还原｜This is my grandpa",type:'阅读还原',wrong:0,
+ desc:'围绕爷爷一天的安排进行听读精读，重点理清时间顺序，并判断每个还原句与上下文之间的逻辑关系。',
+ goodSentences:[
+  {en:'He lives a busy but happy life.',cn:'他过着忙碌但快乐的生活。',blanks:['lives','busy','happy']},
+  {en:'Sometimes he reads or watches TV for a while.',cn:'有时候他会看书或者看一会儿电视。',blanks:['reads','watches','for','while']}
+ ],
+ accumWords:['grandpa','busy','happy','restaurant','neighbour','news'],
+ accumPhrases:['take a walk','have breakfast','Chinese chess club','go fishing','for a while','go to bed'],
+ sections:[
+  {title:'开篇｜爷爷的整体状态',tag:'总述',sentences:[
+   ['This is my grandpa.','这是我的爷爷。'],
+   ['He lives a busy but happy life.','他过着忙碌但快乐的生活。']
+  ]},
+  {title:'Morning｜早晨安排',tag:'上午',sentences:[
+   ['Every day, Grandpa gets up at 6:30 a.m.','每天，爷爷早上六点半起床。'],
+   ['After getting dressed, he takes a walk in the park.','穿好衣服后，他会去公园散步。'],
+   ['At 7:30 a.m., Grandpa has breakfast in a restaurant.','早上七点半，爷爷在餐馆吃早餐。'],
+   ['Then, he goes to the Chinese chess club at 8:15 a.m.','然后，他八点十五分去中国象棋俱乐部。'],
+   ['He plays Chinese chess with his friends for about 2 hours.','他会和朋友们下大约两个小时的中国象棋。'],
+   ['Then, he goes home.','然后，他回家。']
+  ]},
+  {title:'Afternoon｜午后活动',tag:'下午',sentences:[
+   ['Grandpa always has lunch at home at around 12:30 p.m.','爷爷总是在中午十二点半左右在家吃午饭。'],
+   ['He often has a break for about an hour.','他经常休息大约一个小时。'],
+   ["Then, he goes fishing with Grandpa Zhang at 2:30 p.m.",'然后，下午两点半他和张爷爷去钓鱼。'],
+   ["Grandpa Zhang is my grandpa's neighbour.",'张爷爷是我爷爷的邻居。'],
+   ['They both like going fishing.','他们俩都喜欢去钓鱼。'],
+   ['They usually spend about two hours fishing together every afternoon.','他们通常每天下午一起钓大约两个小时的鱼。']
+  ]},
+  {title:'Evening｜晚间生活',tag:'晚上',sentences:[
+   ['After dinner, my grandpa often listens to the news.','晚饭后，我爷爷经常听新闻。'],
+   ['Sometimes he reads or watches TV for a while.','有时候他会看书或者看一会儿电视。'],
+   ['He says, "Every day is a good day to learn something new."','他说：“每一天都是学习新东西的好日子。”'],
+   ["At 9:30 p.m., it's time for him to go to bed.",'晚上九点半，该睡觉了。']
+  ]},
+  {title:'结尾｜总体评价',tag:'总结',sentences:[
+   ['Grandpa is busy every day, but he enjoys his life.','爷爷每天都很忙，但他很享受自己的生活。']
+  ]}
+ ],
+ vocab:{
+  grandpa:'爷爷；外公',
+  busy:'忙碌的',
+  happy:'快乐的',
+  restaurant:'餐馆',
+  dressed:'穿好衣服的',
+  park:'公园',
+  neighbour:'邻居',
+  news:'新闻',
+  hour:'小时'
+ },
+ phrases:{
+  'take a walk':'散步',
+  'have breakfast':'吃早餐',
+  'Chinese chess club':'中国象棋俱乐部',
+  'have a break':'休息',
+  'go fishing':'去钓鱼',
+  'for a while':'一会儿',
+  'go to bed':'上床睡觉',
+  'learn something new':'学习新东西'
+ },
+ focus:['busy','happy','restaurant','neighbour','news','hour'],
+ focusPhrases:['take a walk','have breakfast','Chinese chess club','have a break','go fishing','for a while'],
+ blanks:[
+  {q:'19',section:0,sentence:1,answer:'He lives a busy but happy life.',option:'A'},
+  {q:'20',section:1,sentence:4,answer:'He plays Chinese chess with his friends for about 2 hours.',option:'E'},
+  {q:'21',section:2,sentence:1,answer:'He often has a break for about an hour.',option:'C'},
+  {q:'22',section:2,sentence:4,answer:'They both like going fishing.',option:'B'},
+  {q:'23',section:3,sentence:1,answer:'Sometimes he reads or watches TV for a while.',option:'D'}
+ ],
+ errors:[]
+};
+
+const liuJeffPassage={
+ id:'liujeff',source:'2026 广东惠州大亚湾开发区期中联考改编',name:"短文填空｜Jeff at school",type:'短文填空',wrong:0,
+ desc:'围绕 Jeff 的校园生活进行听读精读，重点理解上下文并判断词性、词形和固定搭配。',
+ goodSentences:[
+  {en:'I want to be a scientist like Isaac Newton.',cn:'我想成为像艾萨克·牛顿那样的科学家。',blanks:['want','scientist','like']},
+  {en:'Jeff plans to help Peter with maths after school.',cn:'Jeff 计划放学后帮助 Peter 学数学。',blanks:['help','with','after','school']}
+ ],
+ accumWords:['subject','scientist','future','classmate','uncle','important'],
+ accumPhrases:['want to be','learn from','be good at','after school','learn new things','do well in'],
+ sections:[
+  {title:'开篇｜Jeff 的学习与梦想',tag:'梦想',sentences:[
+   ['Jeff is a good student at school.','Jeff 是学校里的一名好学生。'],
+   ['His favourite subjects are maths and science.','他最喜欢的科目是数学和科学。'],
+   ['His teacher asks him, "What do you want to be in the future?"','老师问他：“你将来想成为什么？”'],
+   ['Jeff says, "I love maths very much and I want to be a scientist like Isaac Newton."','Jeff 说：“我非常喜欢数学，我想成为像艾萨克·牛顿那样的科学家。”'],
+   ['He is so great, and I need to learn from him.','他太伟大了，我需要向他学习。']
+  ]},
+  {title:'School｜朋友与数学课',tag:'在校',sentences:[
+   ['Jeff has a good friend at school.','Jeff 在学校有一个好朋友。'],
+   ['His name is Peter.','他的名字叫 Peter。'],
+   ['They are in the same class, so they are classmates too.','他们在同一个班，所以他们也是同班同学。'],
+   ['On Thursday, they have a maths class.','星期四，他们有一节数学课。'],
+   ["It is a little easy for Jeff, but Peter isn't good at it.",'这对 Jeff 来说有点简单，但 Peter 不擅长它。'],
+   ['Therefore, Jeff plans to help Peter with maths after school.','因此，Jeff 计划放学后帮助 Peter 学数学。']
+  ]},
+  {title:'Home study｜电脑与学习习惯',tag:'学习',sentences:[
+   ['Jeff has a computer.','Jeff 有一台电脑。'],
+   ['It is from his uncle.','它是他叔叔送的。'],
+   ['He likes to study on the computer, because he can learn some new things from the computer for his lessons.','他喜欢在电脑上学习，因为他可以从电脑上学到一些与功课有关的新东西。'],
+   ['Jeff does well in all school subjects and he always finishes his homework first after he gets home.','Jeff 各门学科都学得很好，而且回家后总是先完成作业。'],
+   ['He says, "School lessons are important."','他说：“学校课程很重要。”']
+  ]}
+ ],
+ vocab:{
+  subject:'科目',
+  subjects:'科目',
+  scientist:'科学家',
+  future:'未来',
+  class:'班级',
+  classmates:'同班同学',
+  uncle:'叔叔；伯伯；舅舅',
+  lessons:'课程；功课',
+  important:'重要的',
+  maths:'数学',
+  science:'科学'
+ },
+ phrases:{
+  'want to be':'想成为',
+  'learn from':'向……学习',
+  'be good at':'擅长',
+  'help Peter with maths':'帮助 Peter 学数学',
+  'after school':'放学后',
+  'learn some new things':'学习一些新东西',
+  'do well in':'在……方面表现好',
+  'finish his homework first':'先完成家庭作业'
+ },
+ focus:['scientist','future','classmates','uncle','lessons','important'],
+ focusPhrases:['want to be','learn from','be good at','after school','learn some new things','do well in'],
+ blanks:[
+  {q:'24',section:0,sentence:1,answer:'are',student:'',},
+  {q:'25',section:0,sentence:2,answer:'asks'},
+  {q:'26',section:0,sentence:3,answer:'scientist'},
+  {q:'27',section:0,sentence:4,answer:'to learn'},
+  {q:'28',section:1,sentence:2,answer:'so'},
+  {q:'29',section:1,sentence:4,answer:'at'},
+  {q:'30',section:1,sentence:5,answer:'school'},
+  {q:'31',section:2,sentence:1,answer:'his'},
+  {q:'32',section:2,sentence:2,answer:'things'},
+  {q:'33',section:2,sentence:3,answer:'well'}
+ ],
+ errors:[]
+};
+
+
+
+const grammarConcepts={
+  pastTense:{
+    title:'一般过去时：叙述已经发生的动作',
+    rule:'当时间背景明确发生在过去时，主要谓语通常使用过去式。判断时先找 yesterday、last...、...ago 等时间线索，再确认动词形式。',
+    example:'Yesterday, Lily visited her aunt and bought some fruit.',
+    cn:'昨天，Lily 去看望了姑姑，还买了一些水果。',
+    note:'规则动词通常加 -ed；常见不规则变化要单独记忆，如 go → went、take → took、see → saw、buy → bought。',
+    check:{question:'Yesterday, Lily ___ her aunt.',options:['visit','visited','visits','visiting'],answer:'visited'}
+  },
+  adjectivePredicative:{
+    title:'形容词作表语：be 后说明主语“怎么样”',
+    rule:'be 动词后常接形容词描述状态；and、but 等连接并列成分时，如果两边承担相同语法功能，词性通常保持一致。',
+    example:'The film was long but interesting.',
+    cn:'这部电影很长，但很有趣。',
+    note:'先判断空格在句子中承担什么成分，再选择对应词性，不能只凭中文词义。',
+    check:{question:'The film was long but ___.',options:['interest','interesting','interests','interestingly'],answer:'interesting'}
+  },
+  countPlural:{
+    title:'可数名词复数：数量与并列形式要一致',
+    rule:'出现 several、many、some + 复数概念，或与其他复数名词并列时，可数名词通常需要使用复数形式。',
+    example:'There are several photos and postcards on the desk.',
+    cn:'桌上有几张照片和一些明信片。',
+    note:'做词形题时同时观察数量词、上下文数量含义和并列项。',
+    check:{question:'There are several ___ on the desk.',options:['photo','photos','photoes',"photo's"],answer:'photos'}
+  },
+  soThat:{
+    title:'so...that... / so：表达程度结果或句间结果',
+    rule:'so + 形容词/副词 + that... 表示“如此……以至于……”；so 连接两个完整分句时，也可以表示“所以、因此”。',
+    example:"The box was so heavy that I couldn't move it.",
+    cn:'这个箱子太重了，我搬不动它。',
+    note:'先判断空格是在一个固定结构内部，还是连接前后两个完整分句。',
+    check:{question:"The box was ___ heavy that I couldn't move it.",options:['so','such','too','very'],answer:'so'}
+  },
+  reflexive:{
+    title:'反身代词：动作回到主语自身',
+    rule:'当动作的执行者和承受者是同一个人或同一群体时，要使用与主语对应的反身代词。',
+    example:'We enjoyed ourselves at the party.',
+    cn:'我们在聚会上玩得很开心。',
+    note:'常见对应：I → myself，we → ourselves，they → themselves，he → himself，she → herself。',
+    check:{question:'We enjoyed ___ at the party.',options:['ourselves','us','our','we'],answer:'ourselves'}
+  },
+  gerundSubject:{
+    title:'动名词作主语：把一个行为当作一件事来谈',
+    rule:'动词 -ing 形式可以放在句首作主语，表示“做某事”这一整体行为；这种整体行为通常按单数概念处理。',
+    example:'Reading before bed helps me relax.',
+    cn:'睡前阅读能帮助我放松。',
+    note:'先找到真正的主语范围，再判断后面的谓语形式。',
+    check:{question:'___ before bed helps me relax.',options:['Reading','Read','Reads','To reading'],answer:'Reading'}
+  },
+  insteadOf:{
+    title:'instead of + 名词 / V-ing：表示“而不是……”',
+    rule:'instead of 后可接名词、代词或动名词；如果后面表达一个动作，通常使用 V-ing。',
+    example:'Tom walked to school instead of taking the bus.',
+    cn:'Tom 步行去学校，而不是坐公交车。',
+    note:'注意区分 to do 与介词后 V-ing 的结构。',
+    check:{question:'Tom walked to school instead of ___ the bus.',options:['taking','take','to take','took'],answer:'taking'}
+  },
+  presentGeneral:{
+    title:'一般现在时：说明习惯、事实和普遍情况',
+    rule:'描述经常发生的行为、客观事实或普遍规律时，通常使用一般现在时。',
+    example:'People often feel tired when they sleep too little.',
+    cn:'人们睡得太少时常常会感到疲惫。',
+    note:'often、usually、every day 等频率词常能帮助判断时态。',
+    check:{question:'People often ___ tired when they sleep too little.',options:['feel','feels','felt','feeling'],answer:'feel'}
+  },
+  feelLike:{
+    title:'feel like + 名词 / V-ing：表示“感觉像……”',
+    rule:'feel like 后可以接名词；如果后面表达一种活动或体验，常使用动名词。',
+    example:'Wearing this costume feels like travelling back in time.',
+    cn:'穿着这套服装感觉像穿越回了过去。',
+    note:'like 在这里是介词，后接动作时使用 V-ing。',
+    check:{question:'Wearing this costume feels like ___ back in time.',options:['travelling','travel','to travel','travelled'],answer:'travelling'}
+  },
+  whenClause:{
+    title:'When 引导时间状语从句：先交代时间背景',
+    rule:'When + 从句可以说明“什么时候发生”，主句再表达当时发生的核心动作；分析时分别找到两个分句的谓语。',
+    example:'When the bell rang, the students went into the classroom.',
+    cn:'铃声响起时，学生们走进了教室。',
+    note:'从句和主句各有自己的主语与谓语，先拆开再理解。',
+    check:{question:'When the bell ___, the students went into the classroom.',options:['rang','rings','ring','ringing'],answer:'rang'}
+  },
+  infinitiveAfterVerb:{
+    title:'动词 + to do：表达计划、需要和愿望',
+    rule:'want、need、plan、decide 等动词后常接 to do，表示想要、需要、计划或决定完成某项动作。',
+    example:'She plans to join the science club next term.',
+    cn:'她计划下学期加入科学社团。',
+    note:'常见结构可成组记忆：want to do、need to do、plan to do、decide to do。',
+    check:{question:'She plans ___ the science club next term.',options:['to join','join','joining','joined'],answer:'to join'}
+  },
+  noMatterHow:{
+    title:'no matter how + 形容词/副词：表示“无论多么……”',
+    rule:'no matter how 后接形容词或副词，再接主语和谓语，用来表达让步关系。',
+    example:'No matter how busy he is, he exercises every day.',
+    cn:'无论多忙，他每天都会锻炼。',
+    note:'逗号前是让步条件，逗号后通常是说话者真正强调的结论。',
+    check:{question:'No matter ___ busy he is, he exercises every day.',options:['how','what','when','where'],answer:'how'}
+  },
+  usedTo:{
+    title:'used to + 动词原形：表示过去曾经',
+    rule:'used to do 表示过去长期存在的习惯或状态，而现在已经发生变化。',
+    example:'My father used to walk to work, but now he drives.',
+    cn:'我爸爸过去步行上班，但现在开车。',
+    note:'used to 后固定接动词原形；常与 but now 形成过去与现在的对比。',
+    check:{question:'My father used to ___ to work.',options:['walk','walked','walking','walks'],answer:'walk'}
+  },
+  spendDoing:{
+    title:'spend + 时间/金钱 + doing：花费……做某事',
+    rule:'spend 的主语通常是人；后面可接时间或金钱，再接 V-ing 表示把这些时间或金钱花在某项活动上。',
+    example:'Lucy spends thirty minutes reading every night.',
+    cn:'Lucy 每晚花三十分钟阅读。',
+    note:'spend 后表示活动时使用 V-ing，而不是直接接动词原形。',
+    check:{question:'Lucy spends thirty minutes ___ every night.',options:['reading','read','to read','reads'],answer:'reading'}
+  },
+  remindOf:{
+    title:'remind sb. of sth.：使某人想起某事',
+    rule:'remind 后先接人，再用 of 引出被想起的人、事物或经历。',
+    example:'This photo reminds me of my first teacher.',
+    cn:'这张照片让我想起了我的第一位老师。',
+    note:'结构顺序固定：remind + 人 + of + 事物。',
+    check:{question:'This photo reminds me ___ my first teacher.',options:['of','with','for','from'],answer:'of'}
+  },
+  presentRoutine:{
+    title:'一般现在时：描述固定作息和日常习惯',
+    rule:'描述每天、通常、经常发生的行为时，通常使用一般现在时；频率副词 often、usually、always 是重要提示。',
+    example:'He usually gets up at seven.',
+    cn:'他通常七点起床。',
+    note:'主语为第三人称单数时，实义动词通常要变为第三人称单数形式。',
+    check:{question:'He usually ___ up at seven.',options:['gets','get','got','getting'],answer:'gets'}
+  },
+  specialQuestions:{
+    title:'特殊疑问句：疑问词 + 助动词 + 主语 + 动词原形',
+    rule:'询问时间、数量、地点或活动时，先根据需要的信息选择疑问词，再组织后面的问句结构。',
+    example:'How many books do you read each month?',
+    cn:'你每个月读多少本书？',
+    note:'补问句时先看答句到底回答了“时间、数量、地点还是活动”。',
+    check:{question:'___ books do you read each month?',options:['How many','How much','What time','How long'],answer:'How many'}
+  },
+  timeExpressions:{
+    title:'时间表达：at + 具体时刻',
+    rule:'表示具体钟点通常使用介词 at；half past eight 表示八点半。',
+    example:'The meeting starts at half past eight.',
+    cn:'会议八点半开始。',
+    note:'at 7:00、at noon、at half past eight 都属于常见的具体时间表达。',
+    check:{question:'The meeting starts ___ half past eight.',options:['at','in','on','for'],answer:'at'}
+  },
+  thirdSingular:{
+    title:'一般现在时第三人称单数：动词要随主语变化',
+    rule:'主语为 he、she、it 或单数名词时，一般现在时中的实义动词通常要使用第三人称单数形式。',
+    example:'My brother goes to the library every Saturday.',
+    cn:'我哥哥每周六去图书馆。',
+    note:'常见变化：go → goes，have → has，study → studies，watch → watches。',
+    check:{question:'My brother ___ to the library every Saturday.',options:['goes','go','went','going'],answer:'goes'}
+  },
+  afterVing:{
+    title:'After + 名词 / V-ing：表示“在……之后”',
+    rule:'after 后可以接名词；如果要表达一个动作，常使用动名词 V-ing。',
+    example:'After finishing dinner, she washed the dishes.',
+    cn:'吃完晚饭后，她洗了碗。',
+    note:'介词 after 后面不能直接接动词原形。',
+    check:{question:'After ___ dinner, she washed the dishes.',options:['finishing','finish','to finish','finished'],answer:'finishing'}
+  },
+  subjectVerbAgreement:{
+    title:'主谓一致：先找到真正的主语',
+    rule:'谓语形式要与主语在单复数上保持一致；判断时不要只看离空格最近的词。',
+    example:'My favourite subjects are English and art.',
+    cn:'我最喜欢的科目是英语和美术。',
+    note:'复数主语通常搭配 are；单数主语通常搭配 is。',
+    check:{question:'My favourite subjects ___ English and art.',options:['are','is','be','am'],answer:'are'}
+  },
+  learningPrepositions:{
+    title:'学习场景中的固定介词：be good at / help sb. with',
+    rule:'固定搭配中的介词需要整体记忆，不能只按中文意思临时选择。',
+    example:'Amy is good at drawing and often helps me with art.',
+    cn:'Amy 擅长画画，也经常帮助我学习美术。',
+    note:'be good at + 名词/代词/V-ing；help sb. with sth.。',
+    check:{question:'Amy is good ___ drawing.',options:['at','in','on','for'],answer:'at'}
+  }
+};
+
+
+const grammarSystemMeta={
+  pastTense:{
+    system:'时态体系 > 一般过去时',
+    structure:'主语 + 动词过去式 + 其他',
+    memory:'先找过去时间标志，再把核心谓语切换成过去式；不规则过去式需要单独成组记忆。',
+    mistake:'不要看到动词就直接变形；先确认整句话是不是在叙述过去发生的事情。'
+  },
+  adjectivePredicative:{
+    system:'词性与句子成分 > 表语',
+    structure:'主语 + be + 形容词',
+    memory:'be 后问“主语怎么样”，优先想到形容词；并列结构两边词性通常保持一致。',
+    mistake:'认识词义不等于词形正确，meaning / meaningful 这类词要先看句子位置。'
+  },
+  countPlural:{
+    system:'名词体系 > 可数名词单复数',
+    structure:'数量词 + 可数名词复数 / 复数并列项',
+    memory:'看到 many、several、two、some（表示多个）或复数并列项，就检查名词是否需要复数。',
+    mistake:'不要只看中文意思，要同时看数量、限定词和并列形式。'
+  },
+  soThat:{
+    system:'复合句与逻辑关系 > 结果',
+    structure:'so + 形容词/副词 + that + 结果分句；完整分句 + so + 结果分句',
+    memory:'so...that... 记“程度 → 结果”；单独 so 记“原因 → 结果”。',
+    mistake:'so 和 but 的核心区别不是词义背诵，而是前后句到底是结果还是转折。'
+  },
+  reflexive:{
+    system:'代词体系 > 反身代词',
+    structure:'主语 + 动词 + 与主语对应的反身代词',
+    memory:'动作“绕一圈回到自己”就用反身代词：I-myself，we-ourselves，they-themselves。',
+    mistake:'宾格 us / them 只表示动作对象，不表示“自己”。'
+  },
+  gerundSubject:{
+    system:'非谓语动词 > 动名词作主语',
+    structure:'V-ing 短语 + 单数谓语 + 其他',
+    memory:'把“做某事”整体当成一件事来谈，动词先变 V-ing，整体通常按单数处理。',
+    mistake:'不要把句首 V-ing 当成正在进行时；它可能只是句子的主语。'
+  },
+  insteadOf:{
+    system:'介词与非谓语 > 介词后接 V-ing',
+    structure:'instead of + 名词 / 代词 / V-ing',
+    memory:'of 是介词，介词后如果接动作，动词用 V-ing。',
+    mistake:'不能写 instead of do / instead of to do。'
+  },
+  presentGeneral:{
+    system:'时态体系 > 一般现在时',
+    structure:'主语 + 动词原形/三单 + 其他',
+    memory:'习惯、事实、普遍规律优先一般现在时；often、usually、every day 是高频信号。',
+    mistake:'先判断表达的是“一次具体经历”还是“普遍情况”，再定时态。'
+  },
+  feelLike:{
+    system:'固定搭配与非谓语 > feel like',
+    structure:'feel like + 名词 / V-ing',
+    memory:'like 在这里是介词；后面如果是动作，记成 feel like doing。',
+    mistake:'不能因为中文是“想/像做”就直接接动词原形。'
+  },
+  whenClause:{
+    system:'复合句 > 时间状语从句',
+    structure:'When + 从句，主句',
+    memory:'先把 when 后的时间背景和后面的核心事件拆成两部分，各找一套主谓。',
+    mistake:'不要把两个分句的谓语混在一起判断。'
+  },
+  infinitiveAfterVerb:{
+    system:'非谓语动词 > 动词后接不定式',
+    structure:'want / need / plan / decide + to do',
+    memory:'“想、需要、计划、决定下一步做什么”统一联想到 to do。',
+    mistake:'这些动词后不要随意改成 doing，固定结构要成组记忆。'
+  },
+  noMatterHow:{
+    system:'复合句 > 让步关系',
+    structure:'no matter how + 形容词/副词 + 主语 + 谓语，主句',
+    memory:'how 后面跟“程度词”，整段表示“无论多么……”。',
+    mistake:'不要把 how 与 what / when / where 混用；先看后面接的是形容词还是名词。'
+  },
+  usedTo:{
+    system:'时态表达 > 过去习惯',
+    structure:'used to + 动词原形',
+    memory:'看到“过去曾经/过去常常，现在不同了”就联想到 used to do。',
+    mistake:'used to 后永远接动词原形，不接过去式和 V-ing。'
+  },
+  spendDoing:{
+    system:'固定句型 > 时间/金钱花费',
+    structure:'人 + spend + 时间/金钱 + doing sth.',
+    memory:'spend 的主语通常是人；“花多久做某事”后面的动作记 V-ing。',
+    mistake:'不要写 spend time do / spend time to do。'
+  },
+  remindOf:{
+    system:'动词搭配 > remind',
+    structure:'remind + 人 + of + 事物',
+    memory:'顺序固定记：“提醒/使想起谁 → of → 什么”。',
+    mistake:'of 不能随意换成 with / for / from。'
+  },
+  presentRoutine:{
+    system:'时态体系 > 一般现在时 + 频率表达',
+    structure:'主语 + usually/often/always + 动词原形/三单',
+    memory:'描述日常作息时，把频率词和一般现在时绑定记忆。',
+    mistake:'主语是 he / she / 单数名词时，别忘了三单变化。'
+  },
+  specialQuestions:{
+    system:'疑问句体系 > 特殊疑问句',
+    structure:'疑问词 + do/does + 主语 + 动词原形 + ...?',
+    memory:'先看答句缺的是什么信息：时间、数量、地点、活动，再选疑问词。',
+    mistake:'用了 do/does 后，后面的实义动词恢复原形。'
+  },
+  timeExpressions:{
+    system:'介词体系 > 时间介词',
+    structure:'at + 具体时刻',
+    memory:'“几点几分”属于具体时刻，优先用 at。',
+    mistake:'不要把具体钟点与 in the morning / on Monday 的介词规则混在一起。'
+  },
+  thirdSingular:{
+    system:'时态体系 > 一般现在时三单',
+    structure:'he/she/it/单数名词 + 动词三单',
+    memory:'一般现在时先看主语：第三人称单数就检查谓语是否加 -s/-es 或特殊变化。',
+    mistake:'有频率词不代表直接用动词原形，主谓一致仍然要判断。'
+  },
+  afterVing:{
+    system:'介词与非谓语 > 介词后接 V-ing',
+    structure:'after + 名词 / V-ing',
+    memory:'after 后面如果直接跟动作，把动词变成 V-ing。',
+    mistake:'介词 after 后不要直接接动词原形。'
+  },
+  subjectVerbAgreement:{
+    system:'句法基础 > 主谓一致',
+    structure:'单数主语 + 单数谓语；复数主语 + 复数谓语',
+    memory:'先完整圈出真正主语，再决定谓语形式；不要被离空格最近的词干扰。',
+    mistake:'subjects are / subject is 这类判断核心在主语单复数。'
+  },
+  learningPrepositions:{
+    system:'固定搭配 > 学习场景高频介词',
+    structure:'be good at；help sb. with sth.；do well in',
+    memory:'固定搭配按“整块”记，不要只背 at / with / in 单个介词。',
+    mistake:'中文都可译成“在……方面/帮助……”，但英语介词不能互换。'
+  }
+};
+
+
+const grammarTeachingMeta={
+  pastTense:{
+    title:'一般过去时',
+    system:'时态体系',
+    overview:'一般过去时用来表示过去某个时间发生的动作或存在的状态，是叙事类文本中最常见的时态之一。学习这个时态，先要知道“事情已经发生并结束了”。',
+    foundation:'判断时先找过去时间线索，如 yesterday、last...、...ago、just now 等。一般过去时有两套基本变化：be 动词用 was / were；实义动词的肯定句使用过去式，否定句和疑问句借助 did / didn’t，后面的实义动词恢复原形。',
+    focus:'这次先重点记住实义动词肯定句的基本形式，以及规则动词和常见不规则动词的过去式变化。',
+    mistake:'不要一看到动词就直接变过去式；先确认整句话是不是在说过去发生的事情。出现 did / didn’t 后，实义动词要恢复原形。'
+  },
+  adjectivePredicative:{
+    title:'形容词的句法作用',
+    system:'词性与句子成分 > 形容词',
+    overview:'形容词主要用来描述人或事物的性质、状态和特征。初中阶段最常见的两个作用是作定语和作表语。',
+    foundation:'形容词放在名词前修饰名词时通常作定语；放在 be、look、feel、sound、become 等系动词后说明主语“怎么样”时通常作表语。判断词形时，先看空格在句子中承担什么成分。',
+    focus:'这次先重点掌握形容词作表语：系动词后如果是在描述主语的状态或特点，通常需要形容词；and、but 等连接并列成分时，两边的语法功能通常保持一致。',
+    mistake:'认识中文词义不等于词形正确。meaning / meaningful 这类词要先看句子位置和所需词性。'
+  },
+  countPlural:{
+    title:'可数名词的单复数',
+    system:'名词体系 > 可数名词',
+    overview:'可数名词表示可以一个一个数清的人或事物，因此有单数和复数两种形式。',
+    foundation:'表示“一个”时通常用单数；表示两个或两个以上时通常用复数。many、several、two、a few 等后面接可数名词复数；规则复数常加 -s / -es，也有少量不规则变化。',
+    focus:'这次先重点学会根据数量词、上下文数量含义和并列项判断名词是否需要复数。',
+    mistake:'不要只看单词中文意思。做词形题时要同时观察数量、限定词以及和它并列的名词形式。'
+  },
+  soThat:{
+    title:'结果关系的表达',
+    system:'复合句与逻辑关系 > 结果',
+    overview:'英语中常用连接词或固定结构说明“前面的情况导致了后面的结果”。初中阶段常见的结果表达有 so 和 so...that...。',
+    foundation:'so + 形容词/副词 + that + 结果分句，表示“如此……以至于……”；两个完整分句之间也可以用 so 连接，表示“所以、因此”。',
+    focus:'这次先重点区分两种 so：看到 so 后紧接形容词/副词并出现 that，要想到程度结果结构；如果 so 位于两个完整分句之间，则多表示原因到结果。',
+    mistake:'不要只背 so =“所以”。先看句子结构，再判断它是固定结构的一部分，还是连接两个完整分句。'
+  },
+  reflexive:{
+    title:'反身代词',
+    system:'代词体系',
+    overview:'反身代词表示动作又回到动作发出者自己身上，也可以用来加强“本人、亲自”的语气。',
+    foundation:'常见形式有 myself、yourself、himself、herself、itself、ourselves、yourselves、themselves。使用时要和句子的主语在人称和单复数上对应。',
+    focus:'这次先重点掌握“主语和动作承受者是同一个人或同一群体”时使用反身代词，以及 enjoy oneself 这类常见搭配。',
+    mistake:'宾格 us / them 只是普通动作对象，不表示“我们自己 / 他们自己”。'
+  },
+  gerundSubject:{
+    title:'动名词的句法作用',
+    system:'非谓语动词 > 动名词',
+    overview:'动名词是“动词 + -ing”形成的非谓语形式，它既保留动作含义，又可以像名词一样在句子中作成分。',
+    foundation:'初中阶段常见用法包括作主语和作宾语。动名词短语作主语时，把“做某事”整体当成一件事来谈，谓语通常按单数处理。',
+    focus:'这次先重点掌握 V-ing 短语作主语，并能先找完整主语范围，再判断后面的谓语形式。',
+    mistake:'不要把句首 V-ing 一看到就当作现在进行时；它可能只是整句话的主语。'
+  },
+  insteadOf:{
+    title:'介词后的动词形式',
+    system:'介词与非谓语',
+    overview:'介词后面需要接名词性质的成分，因此如果介词后要表达一个动作，通常要把动词变成 V-ing。',
+    foundation:'常见结构有 after doing、before doing、without doing、by doing、instead of doing 等。instead of 表示“而不是……”，后面可以接名词、代词或 V-ing。',
+    focus:'这次先重点掌握 instead of + 名词 / 代词 / V-ing，并把它放回“介词后接 V-ing”这个通用规则中理解。',
+    mistake:'不能写 instead of do 或 instead of to do。先确认 of 是介词，再决定后面的动词形式。'
+  },
+  presentGeneral:{
+    title:'一般现在时',
+    system:'时态体系',
+    overview:'一般现在时主要用来表示经常发生的行为、习惯、客观事实和普遍规律。',
+    foundation:'实义动词作谓语时，I / you / we / they 和复数主语通常用动词原形；he / she / it 和单数名词作主语时通常用第三人称单数形式。often、usually、always、every day 等常是判断信号。',
+    focus:'这次先重点识别说明普遍现象和常见情况的一般现在时，不要因为文章里出现人物或事件就误判为过去时。',
+    mistake:'先判断作者是在讲“一次具体经历”，还是在说明“经常如此、普遍如此”，再选择时态。'
+  },
+  feelLike:{
+    title:'介词后接 V-ing：feel like',
+    system:'介词与非谓语 > 固定搭配',
+    overview:'有些固定搭配中的词虽然看起来像普通单词，但实际上起介词作用；介词后如果接动作，需要使用 V-ing。',
+    foundation:'feel like 可以表示“感觉像……”或“想要……”，后面可以接名词，也可以接 V-ing。这里的 like 按介词理解。',
+    focus:'这次先重点记住 feel like + 名词 / V-ing，并把它和“介词后接 V-ing”的通用规则联系起来。',
+    mistake:'不能因为中文里出现“做某事”就直接接动词原形。'
+  },
+  whenClause:{
+    title:'时间状语从句',
+    system:'复合句 > 状语从句',
+    overview:'时间状语从句用来说明主句动作发生的时间背景。常见引导词有 when、before、after、while、as soon as 等。',
+    foundation:'一个完整的时间状语从句通常有自己的主语和谓语，主句也有自己的主语和谓语。理解时先把两个分句分开，再判断它们的时间关系。',
+    focus:'这次先重点掌握 when 引导的时间状语从句：When + 从句，主句；先找 when 后的时间背景，再看主句发生了什么。',
+    mistake:'不要把两个分句的谓语混在一起判断；每个分句都要先找自己的主语和谓语。'
+  },
+  infinitiveAfterVerb:{
+    title:'动词不定式：to do',
+    system:'非谓语动词 > 不定式',
+    overview:'动词不定式的基本形式是 to + 动词原形，它不能单独充当句子的主要谓语，但可以跟在很多动词后表达下一步要做的事情。',
+    foundation:'初中阶段常见的“动词 + to do”有 want to do、need to do、plan to do、decide to do、hope to do 等，常表示愿望、需要、计划或决定。',
+    focus:'这次先把 want、need、plan、decide 等和 to do 成组记忆，不要只背单个单词。',
+    mistake:'这些结构后面不要随意换成 doing；判断时要看前面的动词通常接哪一种非谓语形式。'
+  },
+  noMatterHow:{
+    title:'让步状语从句',
+    system:'复合句 > 状语从句',
+    overview:'让步状语从句表示“虽然存在某种情况，主句的结果仍然不改变”，常见表达有 although / though、even if、no matter... 等。',
+    foundation:'no matter how 后通常接形容词或副词，再接主语和谓语，表示“无论多么……”。逗号前是让步条件，逗号后是主要结论。',
+    focus:'这次先重点掌握 no matter how + 形容词/副词 + 主语 + 谓语，并能根据 how 后面的词性判断结构。',
+    mistake:'不要把 how 和 what / when / where 混用。先看后面需要表达的是程度、事物、时间还是地点。'
+  },
+  usedTo:{
+    title:'过去习惯的表达',
+    system:'时态与固定结构',
+    overview:'英语除了用一般过去时叙述过去发生的事情，还可以用专门结构表达“过去经常这样，但现在已经不同了”。',
+    foundation:'used to + 动词原形表示过去长期存在的习惯或状态，常和 but now、nowadays 等现在时间信息形成对比。',
+    focus:'这次先重点记住 used to + 动词原形，并理解它强调的是“过去和现在的变化”。',
+    mistake:'used to 后固定接动词原形，不接过去式和 V-ing。'
+  },
+  spendDoing:{
+    title:'时间与金钱花费的表达',
+    system:'固定句型 > 花费',
+    overview:'初中英语中表示“花费”的常见词有 spend、take、cost、pay，它们的主语和后接结构并不相同。',
+    foundation:'spend 的主语通常是人，常见结构是 sb. spend + 时间/金钱 + on sth.，或 sb. spend + 时间/金钱 + (in) doing sth.；take 常见于 It takes sb. some time to do sth.。',
+    focus:'这次先重点掌握 spend + 时间/金钱 + doing sth.，看到“某人花多长时间做某事”时优先想到这个结构。',
+    mistake:'不要写 spend time do 或 spend time to do。'
+  },
+  remindOf:{
+    title:'remind 的常用搭配',
+    system:'动词搭配',
+    overview:'remind 表示“提醒、使想起”，后面接不同结构时，表达的意思也不同。',
+    foundation:'remind sb. of sth. 表示“使某人想起某事”；remind sb. to do sth. 表示“提醒某人去做某事”。',
+    focus:'这次先重点掌握 remind sb. of sth.，按“谁被提醒 / 想起什么”的顺序整体记忆。',
+    mistake:'of 不能随意换成 with / for / from；同时注意不要和 remind sb. to do 混淆。'
+  },
+  presentRoutine:{
+    title:'一般现在时',
+    system:'时态体系 > 日常习惯',
+    overview:'描述每天、通常、经常发生的固定作息和日常习惯时，通常使用一般现在时。',
+    foundation:'频率副词 usually、often、always、sometimes 常放在实义动词前、be 动词后。主语是 he / she / it 或单数名词时，实义动词通常使用第三人称单数形式。',
+    focus:'这次先重点把“频率词 + 一般现在时 + 日常作息”作为一个整体来判断。',
+    mistake:'看到 usually / often 不能只顾着找频率词，还要继续检查主语是否需要第三人称单数。'
+  },
+  specialQuestions:{
+    title:'特殊疑问句',
+    system:'疑问句体系',
+    overview:'特殊疑问句用来询问时间、地点、人物、数量、原因、方式等具体信息，不能只用 yes / no 回答。',
+    foundation:'常见结构是 疑问词 + do / does + 主语 + 动词原形 + ...?；如果句中主要谓语是 be，则通常把 be 提到主语前。选择疑问词时要先看想问的是什么信息。',
+    focus:'这次先重点学会根据答句反推疑问词，例如回答时间用 when / what time，回答数量用 how many。',
+    mistake:'用了 do / does 后，后面的实义动词要恢复原形。'
+  },
+  timeExpressions:{
+    title:'时间介词与时刻表达',
+    system:'介词体系 > 时间',
+    overview:'英语表达时间时，常用 at、on、in 三个介词，它们分别对应不同大小的时间范围。',
+    foundation:'at 常接具体时刻，如 at 7:30；on 常接具体某一天或日期，如 on Monday；in 常接月份、年份、季节和较大的时间范围，如 in May、in 2026。',
+    focus:'这次先重点掌握 at + 具体时刻，以及 half past seven、a quarter to eight 等常见钟点表达。',
+    mistake:'不要把“几点几分”与 in the morning、on Monday 的介词规则混在一起。'
+  },
+  thirdSingular:{
+    title:'一般现在时中的第三人称单数',
+    system:'时态体系 > 一般现在时',
+    overview:'一般现在时中，谓语动词的形式会随着主语变化。第三人称单数是最常见、也最容易漏掉的一类变化。',
+    foundation:'当主语是 he、she、it 或单数名词时，实义动词通常加 -s / -es；辅音字母 + y 结尾的动词常变 y 为 i 再加 -es；have 变 has。',
+    focus:'这次先重点养成“先看主语，再看动词”的习惯，不要只靠频率词判断时态。',
+    mistake:'有 always / usually 等频率词不代表动词一定用原形；主谓一致仍然要检查。'
+  },
+  afterVing:{
+    title:'介词后的动词形式',
+    system:'介词与非谓语',
+    overview:'介词后面需要接名词性质的成分，因此介词后如果直接表达一个动作，通常使用 V-ing。',
+    foundation:'常见的介词 + V-ing 有 after doing、before doing、without doing、by doing 等。after 后既可以接名词，也可以接 V-ing。',
+    focus:'这次先重点掌握 after + 名词 / V-ing，并把它放在“介词后接 V-ing”的总规则里理解。',
+    mistake:'不能写 after finish。先判断 after 在这里是介词，再决定后面的动词形式。'
+  },
+  subjectVerbAgreement:{
+    title:'主谓一致',
+    system:'句法基础',
+    overview:'主谓一致指句子的谓语形式要和主语在人称、单复数上保持一致，是判断 be 动词和一般现在时动词形式的基础。',
+    foundation:'单数主语通常搭配单数谓语，复数主语通常搭配复数谓语。做题时要先完整找到真正的主语，再决定 is / are、动词原形或第三人称单数。',
+    focus:'这次先重点训练“先找主语，再定谓语”，不要被离空格最近的名词干扰。',
+    mistake:'subjects are / subject is 这类判断，核心始终是主语单复数，而不是空格前最近的词。'
+  },
+  learningPrepositions:{
+    title:'固定搭配中的介词',
+    system:'固定搭配',
+    overview:'英语中很多动词、形容词和名词会和固定介词搭配。介词本身往往不能靠中文逐字翻译，需要把整个词块一起记。',
+    foundation:'初中学习场景中常见的有 be good at、help sb. with sth.、do well in、be interested in、be afraid of 等。',
+    focus:'这次先重点记住 be good at、help sb. with sth.、do well in，并把它们作为完整词块识记。',
+    mistake:'这些搭配中文意思相近，但英语介词不能互换。'
+  }
+};
+
+const grammarLibraryByPassageId={
+  russia:['pastTense','adjectivePredicative','countPlural'],
+  nanjing:['pastTense','soThat','reflexive'],
+  revisit:['gerundSubject','insteadOf','presentGeneral'],
+  luoyang3day:['pastTense','feelLike','whenClause'],
+  egyptdream:['infinitiveAfterVerb','soThat','noMatterHow'],
+  newfashiontravel:['usedTo','spendDoing','remindOf'],
+  peterdailyroutines:['presentRoutine','specialQuestions','timeExpressions'],
+  liugrandpa:['thirdSingular','afterVing','spendDoing'],
+  liujeff:['subjectVerbAgreement','infinitiveAfterVerb','learningPrepositions']
+};
+
+function getGrammarPoints(p){
+  if(p&&Array.isArray(p.grammarPoints)&&p.grammarPoints.length)return p.grammarPoints;
+  return (grammarLibraryByPassageId[p?.id]||[]).map(id=>{
+    const base=grammarConcepts[id];
+    return base?{...base,...(grammarSystemMeta[id]||{}),...(grammarTeachingMeta[id]||{}),grammarId:id}:null;
+  }).filter(Boolean);
+}
+function renderGrammarCards(points){
+  if(!points.length)return '<div class="memoryModeTip">当前暂无需要重点记忆的语法内容。</div>';
+  return `<div class="grammarGrid">${points.map((g,i)=>`<div class="grammarCard">
+    <div class="grammarCardHead"><span class="grammarNo">${i+1}</span><div class="grammarCardTitleRow"><h3>${g.title}</h3>${g.system?`<span class="tag grammarHeaderTag">${g.system}</span>`:''}</div></div>
+    <div class="grammarCore grammarTeachingFlow">
+      <p>${g.overview||g.rule||''}</p>
+      <p>${g.foundation||''}</p>
+      <p><strong>这次先重点记住：</strong>${g.focus||g.memory||g.structure||''}</p>
+    </div>
+    <div class="grammarAttention"><b>注意：</b><span>${g.mistake||g.note||''}</span></div>
+    ${g.example?`<div class="grammarExample"><div class="en">${g.example}</div><div class="cn">${g.cn||''}</div></div>`:''}
+  </div>`).join('')}</div>`;
+}
+function scrollToGrammar(){
+  setMemoryTab('pre');
+  scrollToMemory();
+}
+
+const studentProgress={wu:{label:'初中（吴）',passages:[...wuPassages,...sharedNewPassages,wuTaskPassage]},zhang:{label:'初中（张）',passages:[...sharedNewPassages]},liu:{label:'初中（刘）',passages:[liuDialoguePassage,liuGrandpaPassage,liuJeffPassage]}};
+
+Object.assign(studentProgress,{pri:{label:'小学（吴）',passages:[]},pri_li:{label:'小学（李）',passages:[]},'7x':{label:'七下',passages:[]}});
+let activeProgress=({ '8s':'wu',junior_liu:'liu',junior_zhang:'zhang'})[new URLSearchParams(location.search).get('profile')]||new URLSearchParams(location.search).get('profile')||'wu';
+if(!studentProgress[activeProgress])activeProgress='wu';
+let passages=studentProgress[activeProgress].passages;
+const state={passage:0,sentence:0,rate:1,playing:false,auto:false,globalTrans:false,sectionTrans:{},sectionAuto:{},sectionPlayOnce:null,currentSheet:null,done:{},memoryMode:'review',memoryTab:'pre',practiceTab:'pre',memorySubmitted:false,memoryResults:null,memoryWork:{words:{},wordDone:{},wordSolved:{},wordErrors:{},phrases:{},phraseDone:{},phraseSolved:{},phraseErrors:{},grammar:{},grammarDone:{},grammarSolved:{},grammarErrors:{},sentences:{},sentenceDone:{},sentenceSolved:{},sentenceFeedback:{},outputDone:false},flowKey:null,flow:{completedSections:{},currentSection:0,memoryDone:false,outputText:'',outputDone:false}};
+
+const directMeaning={
+ students:'学生；学生们',student:'学生',college:'大学',travel:'旅行；旅行活动',traveler:'旅行者',travelers:'旅行者们',
+ popular:'受欢迎的；流行的',ways:'方式；方法',way:'方式；方法',people:'人们',young:'年轻的',Chinese:'中国的；中国人',
+ famous:'著名的',places:'地方；地点',place:'地方；地点',holiday:'假期',tourists:'游客',tourist:'游客',
+ mountain:'山；山脉',mountains:'山；山脉',days:'天',day:'天；白天',money:'钱',rest:'休息',sleep:'睡眠',
+ spend:'花费；度过',time:'时间',special:'特别的',moments:'时刻；瞬间',family:'家人；家庭',friends:'朋友们',
+ parents:'父母',trip:'旅行',city:'城市',history:'历史',culture:'文化',beautiful:'美丽的',beauty:'美；美丽',
+ modern:'现代的',traditional:'传统的',museum:'博物馆',photos:'照片',stories:'故事',happy:'开心的；幸福的',
+ weather:'天气',food:'食物',restaurant:'餐馆',rain:'雨',hotel:'酒店',gifts:'礼物',home:'家；回家',
+ world:'世界',reason:'原因；理由',memories:'回忆',vacation:'假期',new:'新的',safe:'安全的',relaxed:'放松的',
+ writer:'作者',purpose:'目的',comment:'评论',visitors:'游客；参观者',activities:'活动',statues:'雕像；雕塑',
+ art:'艺术',beliefs:'信仰',clouds:'云；云朵',painting:'画；绘画作品',journey:'旅程',dream:'梦想',
+ housework:'家务',bathroom:'浴室',neighbors:'邻居',community:'社区',work:'工作',snacks:'零食',toys:'玩具',
+ landscape:'风景；景色',dreams:'梦想',seals:'印章',seal:'印章',shops:'商店',collection:'收藏；收藏品',
+ memory:'回忆',experiences:'体验；经历',sightseeing:'观光；游览',fashion:'潮流；时尚',crowded:'拥挤的'
+};
+function lookupMeaning(text,p){
+  const raw=String(text||'').trim();
+  const key=norm(raw).replace(/[^a-z' -]/g,'');
+  if(p?.vocab?.[raw]) return p.vocab[raw];
+  if(p?.vocab?.[key]) return p.vocab[key];
+  if(p?.phrases?.[raw]) return p.phrases[raw];
+  if(p?.phrases?.[key]) return p.phrases[key];
+  if(directMeaning[raw]) return directMeaning[raw];
+  if(directMeaning[key]) return directMeaning[key];
+  const singular=key.endsWith('ies')?key.slice(0,-3)+'y':key.endsWith('es')?key.slice(0,-2):key.endsWith('s')?key.slice(0,-1):key;
+  if(directMeaning[singular]) return directMeaning[singular];
+  return '暂无释义';
+}
+
+const synth=window.speechSynthesis || {cancel(){},speak(){}};
+let utter=null;
+
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function norm(s){return String(s).toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ').trim()}
+
+function flowStorageKey(){
+  const p=currentPassage();
+  return p?`reading_flow_v1:${activeProgress}:${p.id}`:null;
+}
+function defaultFlowState(){
+  return {completedSections:{},currentSection:0,memoryDone:false,outputText:'',outputDone:false};
+}
+function ensureFlowState(){
+  const key=flowStorageKey();
+  if(!key){state.flowKey=null;state.flow=defaultFlowState();return;}
+  if(state.flowKey===key)return;
+  state.flowKey=key;
+  try{
+    const saved=JSON.parse(ShowcaseStore.getItem(key)||'null');
+    state.flow={...defaultFlowState(),...(saved||{}),completedSections:{...((saved&&saved.completedSections)||{})}};
+  }catch(e){state.flow=defaultFlowState();}
+}
+function saveFlowState(){
+  const key=flowStorageKey();
+  if(!key)return;
+  try{ShowcaseStore.setItem(key,JSON.stringify(state.flow))}catch(e){}
+}
+function completedSectionCount(){
+  const p=currentPassage();if(!p)return 0;
+  return p.sections.filter((_,i)=>!!state.flow.completedSections[i]).length;
+}
+function firstIncompleteSection(){
+  const p=currentPassage();if(!p)return 0;
+  const idx=p.sections.findIndex((_,i)=>!state.flow.completedSections[i]);
+  return idx<0?Math.max(0,p.sections.length-1):idx;
+}
+function setCurrentFlowSection(si,rerender=false){
+  const p=currentPassage();if(!p)return;
+  state.flow.currentSection=Math.max(0,Math.min(si,p.sections.length-1));
+  saveFlowState();
+  if(rerender)renderFlowPanel();
+}
+function scrollToFlowSection(si){
+  const p=currentPassage();if(!p)return;
+  setCurrentFlowSection(si,true);
+  const el=document.getElementById(`section-${si}`);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function markSectionComplete(si){
+  ensureFlowState();
+  state.flow.completedSections[si]=true;
+  state.flow.currentSection=Math.min(si+1,(currentPassage()?.sections.length||1)-1);
+  saveFlowState();
+  renderArticle(false);
+  const next=si+1;
+  if(currentPassage()&&next<currentPassage().sections.length){
+    setTimeout(()=>scrollToFlowSection(next),120);
+  }else{
+    setTimeout(()=>scrollToMemory(),120);
+  }
+}
+function continueNextSection(si){
+  const p=currentPassage();if(!p)return;
+  const next=Math.min(si+1,p.sections.length-1);
+  scrollToFlowSection(next);
+}
+function finishHere(){
+  const flat=currentFlat();
+  const cur=flat[state.sentence];
+  if(cur)setCurrentFlowSection(cur.section,true);
+  const btn=document.getElementById('finishHereBtn');
+  if(btn){const old=btn.textContent;btn.textContent='已保存当前位置';setTimeout(()=>btn.textContent=old,1100)}
+}
+function scrollToMemory(){
+  const el=document.getElementById('memory');
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function scrollToOutput(){
+  setMemoryTab('post');
+  scrollToMemory();
+  setTimeout(()=>{const el=document.getElementById('memory-output-section');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},160);
+}
+function renderFlowPanel(){
+  const p=currentPassage();const box=document.getElementById('flowPanel');
+  if(!box)return;
+  if(!p){box.innerHTML='';return}
+  ensureFlowState();
+  const completed=completedSectionCount();
+  const total=p.sections.length;
+  const recommended=firstIncompleteSection();
+  const current=Math.max(0,Math.min(state.flow.currentSection??recommended,total-1));
+  const allSectionsDone=completed===total;
+  const sensed=currentFlat().some((_,i)=>isDone(i));
+  box.innerHTML=`<div class="flowTop"><div><div class="flowTitle">篇章精读流程</div><div class="flowDesc">默认建议一次完成 1 个完整语义段；只是推荐节奏，不锁定。想继续、跳段或提前进入日积月累都可以。</div></div><div class="flowActions"><button class="flowBtn blue" onclick="scrollToFlowSection(${allSectionsDone?Math.max(0,total-1):recommended})">${allSectionsDone?'查看已完成段落':'继续当前精读段'}</button><button class="flowBtn" onclick="scrollToMemory()">进入日积月累</button><button class="flowBtn" id="finishHereBtn" onclick="finishHere()">完成到这里</button></div></div>
+  <div class="flowStages">
+    <span class="flowStage ${sensed?'done':'active'}">① 全文整体感知</span>
+    <span class="flowStage ${allSectionsDone?'done':'active'}">② 段落精读 ${completed}/${total}</span>
+    <span class="flowStage ${state.flow.memoryDone?'done':allSectionsDone?'active':''}">③ 日积月累</span>
+    <span class="flowStage ${state.flow.outputDone?'done':state.flow.memoryDone?'active':''}">④ 篇章输出</span>
+  </div>
+  <div class="flowCurrent"><b>${allSectionsDone?'段落精读已完成':'本次推荐：'+p.sections[recommended].title}</b><br>${allSectionsDone?'可以进入日积月累的学后模式；也可以随时回到任何段落继续听读。':'当前记录位置：'+p.sections[current].title+'。完成这一段后系统会推荐下一段，但不会限制继续学习。'}</div>`;
+}
+function renderSectionFlowFooter(si){
+  const p=currentPassage();if(!p)return '';
+  ensureFlowState();
+  const done=!!state.flow.completedSections[si];
+  const next=si+1<p.sections.length;
+  return `<div class="sectionFlowFooter"><div class="sectionFlowStatus ${done?'done':''}">${done?'✓ 本段已完成':'完成本段核心听读、词句理解和必要错题修正后，可标记完成。'}</div><div class="sectionFlowBtns">${done?`<button class="sectionDoneBtn done" type="button">已完成本段</button>`:`<button class="sectionDoneBtn" onclick="markSectionComplete(${si})">完成本段</button>`}${next?`<button class="sectionNextBtn" onclick="continueNextSection(${si})">继续下一段</button>`:`<button class="sectionNextBtn" onclick="scrollToMemory()">进入日积月累</button>`}</div></div>`;
+}
+function saveOutputText(val){
+  ensureFlowState();
+  state.flow.outputText=val;
+  if(state.flow.outputDone&&!String(val||'').trim())state.flow.outputDone=false;
+  saveFlowState();
+  renderFlowPanel();
+}
+function completeOutput(){
+  ensureFlowState();
+  const ta=document.getElementById('outputTextarea');
+  const val=ta?ta.value:state.flow.outputText;
+  state.flow.outputText=val||'';
+  state.flow.outputDone=!!String(val||'').trim();
+  saveFlowState();
+  renderMemory();
+  renderFlowPanel();
+  updateProgress();
+}
+function renderOutput(){ /* 篇章输出已并入“日积月累”的学后模式 */ }
+
+function currentPassage(){return passages[state.passage]}
+function currentFlat(){const p=currentPassage();if(!p)return[];const arr=[];p.sections.forEach((sec,si)=>sec.sentences.forEach((s,li)=>arr.push({text:s[0],zh:s[1],section:si,local:li,sectionTitle:sec.title})));return arr}
+function keyFor(type,idx){return `${activeProgress}:${currentPassage()?.id||'none'}:${type}:${idx}`}
+function isDone(i){return !!state.done[keyFor('s',i)]}
+function markDone(i){state.done[keyFor('s',i)]=true}
+function phraseMeta(p){const focus=(p.focusPhrases||[]).map(norm);const list=Object.entries(p.phrases||{}).map(([phrase,meaning])=>({phrase,meaning,kind:focus.includes(norm(phrase))?'focusPhrase':'good'}));list.sort((a,b)=>b.phrase.length-a.phrase.length);return list}
+function isBoundaryChar(ch){return !ch || !/[a-z0-9']/i.test(ch)}
+function renderWords(sub,p){const focus=(p.focus||[]).map(norm);const keys=Object.keys(p.vocab||{}).map(norm);return sub.replace(/([A-Za-z]+(?:['’-][A-Za-z]+)*|\d+|[^A-Za-z\d\s]+|\s+)/g,(m,token)=>{if(/^[A-Za-z]/.test(token)){const low=norm(token);let cls='word gloss';if(keys.includes(low))cls+=' key';if(focus.includes(low))cls+=' focus';const meaning=p.vocab[low]||p.vocab[token]||'';return `<span class="${cls}" data-text="${esc(token)}" data-meaning="${esc(meaning)}" data-kind="单词">${esc(token)}</span>`}return esc(token)})}
+function findPhraseRanges(text,p){const source=norm(text);const used=[];const out=[];for(const item of phraseMeta(p)){let from=0,target=norm(item.phrase);while(true){const idx=source.indexOf(target,from);if(idx===-1)break;const end=idx+target.length;const before=source[idx-1]||'';const after=source[end]||'';const ok=isBoundaryChar(before)&&isBoundaryChar(after);const overlap=used.some(r=>!(end<=r.start||idx>=r.end));if(ok&&!overlap){used.push({start:idx,end});out.push({...item,start:idx,end})}from=idx+1}}out.sort((a,b)=>a.start-b.start);return out}
+function tokenize(text,p){const ranges=findPhraseRanges(text,p);let html='',cursor=0;for(const r of ranges){if(cursor<r.start)html+=renderWords(text.slice(cursor,r.start),p);const phraseText=text.slice(r.start,r.end);html+=`<span class="phrase gloss ${r.kind}" data-text="${esc(phraseText)}" data-meaning="${esc(r.meaning)}" data-kind="短语">${renderWords(phraseText,p)}</span>`;cursor=r.end}if(cursor<text.length)html+=renderWords(text.slice(cursor),p);return html}
+function getBlank(p,section,sentence){return (p.blanks||[]).find(b=>b.section===section&&b.sentence===sentence)}
+function getErrorByQ(p,q){return (p.errors||[]).find(e=>e.q===q)}
+function maskButton(student){if(!student)return '';const dots='•'.repeat(Math.max(4,String(student).length));return `<button class="studentMask" onclick="toggleStudentMask(this,event)" data-answer="${esc(student)}"><span>原填</span><span class="dots">${dots}</span></button>`}
+function renderAnswerToken(blank,p){return `<span class="answerFill"><span class="qNo">${blank.q}.</span>${blank.option?`<span class="optNo">${blank.option}.</span>`:''}<span class="ansBody">${tokenize(blank.answer,p)}</span></span>${maskButton(blank.student)}`}
+function getQuestionMark(p,section,sentence){return (p.questionMarks||[]).find(x=>x.section===section&&x.sentence===sentence)}
+function renderSentence(text,p,section,sentence){const qmark=getQuestionMark(p,section,sentence);const prefix=qmark?`<span class="qNo" style="margin-right:7px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;font-weight:800;color:#596b83">${qmark.q}.</span>`:'';const blank=getBlank(p,section,sentence);if(!blank)return prefix+tokenize(text,p);if(norm(text)===norm(blank.answer))return prefix+renderAnswerToken(blank,p);const idx=norm(text).indexOf(norm(blank.answer));if(idx===-1)return `${prefix}${tokenize(text,p)} ${renderAnswerToken(blank,p)}`;const before=text.slice(0,idx),after=text.slice(idx+blank.answer.length);return `${prefix}${tokenize(before,p)}${renderAnswerToken(blank,p)}${tokenize(after,p)}`}
+
+function renderPassageSelect(){const sel=document.getElementById('passageSelect');sel.innerHTML='';if(!passages.length){sel.innerHTML='<option value="">暂无篇章</option>';sel.disabled=true;return;}sel.disabled=false;passages.forEach((p,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=p.name;sel.appendChild(opt)});sel.value=String(state.passage)}
+function switchProgress(id){setAutoState(false);synth.cancel();activeProgress=id;passages=studentProgress[id].passages;state.passage=0;state.sentence=0;state.sectionTrans={};state.sectionAuto={};state.sectionPlayOnce=null;state.memoryMode='review';state.memoryTab='pre';state.practiceTab='pre';state.memorySubmitted=false;state.memoryResults=null;state.memoryWork={words:{},wordDone:{},wordSolved:{},wordErrors:{},phrases:{},phraseDone:{},phraseSolved:{},phraseErrors:{},grammar:{},grammarDone:{},grammarSolved:{},grammarErrors:{},sentences:{},sentenceDone:{},sentenceSolved:{},sentenceFeedback:{},outputDone:false};state.flowKey=null;ensureFlowState();document.getElementById('progressSelect').value=id;document.getElementById('progressSubtitle').textContent=`学习进度：${studentProgress[id].label}｜听音理解上下文 → 带入原题答案 → 段落内定位错因 → 日积月累`;render()}
+function switchPassageBySelect(v){if(v==='')return;setAutoState(false);state.passage=Number(v)||0;state.sentence=0;state.sectionTrans={};state.sectionAuto={};state.sectionPlayOnce=null;state.memoryMode='review';state.memoryTab='pre';state.practiceTab='pre';state.memorySubmitted=false;state.memoryResults=null;state.memoryWork={words:{},wordDone:{},wordSolved:{},wordErrors:{},phrases:{},phraseDone:{},phraseSolved:{},phraseErrors:{},grammar:{},grammarDone:{},grammarSolved:{},grammarErrors:{},sentences:{},sentenceDone:{},sentenceSolved:{},sentenceFeedback:{},outputDone:false};state.flowKey=null;ensureFlowState();render();window.scrollTo({top:0,behavior:'smooth'})}
+function toggleGlobalTrans(){state.globalTrans=!state.globalTrans;document.getElementById('app').classList.toggle('showGlobalTrans',state.globalTrans);const btn=document.getElementById('globalTransBtn');btn.textContent=`全文译文：${state.globalTrans?'开':'关'}`;btn.classList.toggle('active',state.globalTrans)}
+function toggleSectionTrans(si){state.sectionTrans[si]=!state.sectionTrans[si];const sec=document.getElementById(`section-${si}`);if(sec)sec.classList.toggle('transOn',!!state.sectionTrans[si]);const btn=document.getElementById(`sec-toggle-${si}`);if(btn){btn.textContent=`译文：${state.sectionTrans[si]?'开':'关'}`;btn.classList.toggle('active',!!state.sectionTrans[si])}}
+function toggleSectionAuto(si){
+  state.sectionAuto[si]=!state.sectionAuto[si];
+  const btn=document.getElementById(`sec-listen-${si}`);
+  if(btn){
+    btn.textContent=`本段连续听：${state.sectionAuto[si]?'开':'关'}`;
+    btn.classList.toggle('active',!!state.sectionAuto[si]);
+  }
+}
+function playWholeSection(si){const flat=currentFlat();const start=flat.findIndex(x=>x.section===si);if(start<0)return;state.sectionPlayOnce=si;state.sentence=start;playSentence(start)}
+
+function renderSectionErrors(p,si){const errs=(p.errors||[]).filter(e=>e.section===si);if(!errs.length)return '';return `<div class="sectionErrors">${errs.map(e=>`<div class="errorMini"><div class="errorMeta"><button class="locateBtn" onclick="jumpToQuestion('${e.q}')">定位原句子</button><span class="studentTag">原填 ${e.student}</span></div><p class="errorBody"><span class="qCircle">${e.q}</span><span>${e.tip}</span></p></div>`).join('')}</div>`}
+function renderEmpty(){
+          const label=studentProgress[activeProgress].label;
+          document.getElementById('heroTitle').textContent=label+'｜暂无精读篇章';
+          document.getElementById('heroDesc').textContent='当前档案未分配篇章，可切换到初中（吴）、初中（张）或初中（刘）。';
+          document.getElementById('article').innerHTML='<div class="emptyMain"><h2>当前档案暂无精读资源</h2><p>已保留该档案独立的学习记录。请选择有篇章资源的初中档案继续体验。</p></div>';
+          ['memory','flowPanel'].forEach(id=>document.getElementById(id).innerHTML='');
+          document.getElementById('progressText').textContent='0 / 0';
+          document.getElementById('progressBar').style.width='0%';
+          document.getElementById('nowTitle').textContent='暂无篇章';
+          document.getElementById('nowMeta').textContent=label;
+          document.getElementById('timeline').style.width='0%';
+          document.getElementById('playBtn').textContent='▶';
+        }
+        function renderArticle(keepViewport=true){renderPassageSelect();const p=currentPassage();if(!p){renderEmpty();return}ensureFlowState();document.getElementById('heroTitle').textContent=p.name;document.getElementById('heroDesc').textContent=p.desc;const recommended=firstIncompleteSection();let g=0;document.getElementById('article').innerHTML=p.sections.map((sec,si)=>`<section class="section ${state.sectionTrans[si]?'transOn':''} ${state.flow.completedSections[si]?'completed':''} ${!state.flow.completedSections[si]&&si===recommended?'recommended':''}" id="section-${si}"><div class="sectionHead"><div class="sectionHeadLeft"><h3>${sec.title}</h3><span class="tag">${sec.tag}</span></div><div class="secActions"><button class="secToggle ${state.sectionTrans[si]?'active':''}" id="sec-toggle-${si}" onclick="toggleSectionTrans(${si})">译文：${state.sectionTrans[si]?'开':'关'}</button><button class="secListen ${state.sectionAuto[si]?'active':''}" id="sec-listen-${si}" onclick="toggleSectionAuto(${si})">本段连续听：${state.sectionAuto[si]?'开':'关'}</button><button class="secPlay" onclick="playWholeSection(${si})">▶ 整段播放</button></div></div>${sec.sentences.map((s,li)=>{const idx=g++;return `<div class="sentenceWrap" id="sent-${idx}" onclick="playSentence(${idx})"><button class="sentencePlay" aria-label="播放本句" onclick="event.stopPropagation();playSentence(${idx})">▶</button><div class="sentenceContent"><div class="sentenceLine">${renderSentence(s[0],p,si,li)}</div><div class="translation">${s[1]}</div></div></div>`}).join('')}${renderSectionErrors(p,si)}${renderSectionFlowFooter(si)}</section>`).join('');bindGloss();highlightCurrent();updatePlayerMeta();renderFlowPanel();updateProgress();renderMemory()}
+function render(){renderArticle()}
+
+function bindGloss(){document.querySelectorAll('.gloss').forEach(node=>node.addEventListener('click',ev=>{ev.stopPropagation();const text=node.dataset.text||node.innerText.trim();const p=currentPassage();const meaning=node.dataset.meaning||lookupMeaning(text,p);const kind=node.dataset.kind||'单词';const wrap=node.closest('.sentenceWrap');const sentence=wrap?wrap.querySelector('.sentenceLine').innerText.trim():'从正文回到原句里听读。';openGloss(text,meaning,sentence,kind)}))}
+function openGloss(text,meaning,ctx,kind='单词'){const p=currentPassage();const direct=(meaning&&meaning!=='结合当前句理解该词在语境中的含义。')?meaning:lookupMeaning(text,p);state.currentSheet={text,meaning:direct,ctx,kind};document.getElementById('sheetType').textContent=kind;document.getElementById('sheetWord').textContent=text;document.getElementById('sheetMeaning').textContent=direct;document.getElementById('sheetContext').textContent=ctx;updateSaveBtn();document.getElementById('sheetMask').classList.add('show')}
+function hideSheet(){document.getElementById('sheetMask').classList.remove('show')}
+function closeSheet(e){if(e.target.id==='sheetMask')hideSheet()}
+function speakSheetWord(){if(state.currentSheet)speakText(state.currentSheet.text)}
+function speakSheetSentence(){if(state.currentSheet)speakText(state.currentSheet.ctx)}
+function saveCurrentWord(){if(!state.currentSheet)return;const key='reading_vocab_bank:'+activeProgress;let arr=JSON.parse(ShowcaseStore.getItem(key)||'[]');const item=(state.currentSheet.kind+':'+state.currentSheet.text).toLowerCase();if(arr.includes(item))arr=arr.filter(x=>x!==item);else arr.push(item);ShowcaseStore.setItem(key,JSON.stringify(arr));updateSaveBtn()}
+function updateSaveBtn(){if(!state.currentSheet)return;const arr=JSON.parse(ShowcaseStore.getItem('reading_vocab_bank')||'[]');const item=(state.currentSheet.kind+':'+state.currentSheet.text).toLowerCase();document.getElementById('saveWordBtn').textContent=arr.includes(item)?'移出生词本':'加入生词本'}
+function toggleStudentMask(btn,event){if(event)event.stopPropagation();const show=btn.classList.toggle('revealed');btn.querySelector('.dots').textContent=show?btn.dataset.answer:'•'.repeat(Math.max(4,btn.dataset.answer.length))}
+function jumpToQuestion(q){const p=currentPassage();if(!p)return;const blank=(p.blanks||[]).find(b=>b.q===q);if(!blank)return;const flat=currentFlat();const idx=flat.findIndex(x=>x.section===blank.section&&x.local===blank.sentence);if(idx>-1){state.sentence=idx;highlightCurrent();document.getElementById(`sent-${idx}`).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>playSentence(idx),180)}}
+function wordStem(word){
+  let w=norm(word).replace(/[^a-z']/g,'');
+  if(w.endsWith('ies')&&w.length>4) return w.slice(0,-3)+'y';
+  if(w.endsWith('ing')&&w.length>5) return w.slice(0,-3);
+  if(w.endsWith('ed')&&w.length>4) return w.slice(0,-2);
+  if(w.endsWith('es')&&w.length>4) return w.slice(0,-2);
+  if(w.endsWith('s')&&w.length>3) return w.slice(0,-1);
+  return w;
+}
+function sentenceContainsWord(sentence,word){
+  const target=wordStem(word);
+  const tokens=String(sentence||'').match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)||[];
+  return tokens.some(t=>wordStem(t)===target);
+}
+function jumpToAccumWord(word){
+  const p=currentPassage();
+  if(!p)return;
+
+  const flat=currentFlat();
+  let idx=flat.findIndex(s=>sentenceContainsWord(s.text,word));
+
+  // Phrase/compound fallback.
+  if(idx<0){
+    const needle=norm(word);
+    idx=flat.findIndex(s=>norm(s.text).includes(needle));
+  }
+  if(idx<0)return;
+
+  state.sentence=idx;
+  updatePlayerMeta();
+
+  document.querySelectorAll('.sentenceWrap.located').forEach(x=>x.classList.remove('located'));
+  document.querySelectorAll('.wordLocated').forEach(x=>x.classList.remove('wordLocated'));
+
+  const el=document.getElementById(`sent-${idx}`);
+  if(!el)return;
+
+  el.classList.add('located');
+
+  // Force a real viewport move; use two passes to work reliably in preview containers.
+  requestAnimationFrame(()=>{
+    el.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
+    setTimeout(()=>{
+      const r=el.getBoundingClientRect();
+      const centerOffset=r.top-(window.innerHeight-r.height)/2;
+      if(Math.abs(centerOffset)>24) window.scrollBy({top:centerOffset,behavior:'smooth'});
+    },260);
+  });
+
+  // Highlight the exact matching word in the located sentence.
+  const targetStem=wordStem(word);
+  const candidates=[...el.querySelectorAll('.word,.phrase')];
+  const hit=candidates.find(node=>{
+    const raw=node.dataset.text||node.textContent||'';
+    return wordStem(raw)===targetStem || norm(raw)===norm(word);
+  });
+  if(hit) hit.classList.add('wordLocated');
+
+  setTimeout(()=>{
+    el.classList.remove('located');
+    if(hit) hit.classList.remove('wordLocated');
+  },2200);
+}
+function findAccumSentence(word){
+  const flat=currentFlat();
+  let idx=flat.findIndex(s=>sentenceContainsWord(s.text,word));
+  if(idx<0){
+    const needle=norm(word);
+    idx=flat.findIndex(s=>norm(s.text).includes(needle));
+  }
+  if(idx<0)return null;
+  const item=flat[idx];
+  return {index:idx,en:item.text,cn:item.cn||''};
+}
+function hideAllInlineSentencePreviews(){
+  document.querySelectorAll('.inlineSentencePreview.show').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('.locateWordBtn.active').forEach(el=>el.classList.remove('active'));
+}
+function openInlineSentencePreview(word,btn,title='定位原句'){
+  const data=findAccumSentence(word);
+  if(!data||!btn)return;
+  const host=btn.closest('.practiceItem,.accumCard');
+  if(!host)return;
+  let box=host.querySelector('.inlineSentencePreview');
+  if(!box){
+    box=document.createElement('div');
+    box.className='inlineSentencePreview';
+    box.innerHTML='<b></b><div class="en"></div><div class="cn"></div>';
+    host.appendChild(box);
+  }
+  const alreadyOpen=box.classList.contains('show');
+  hideAllInlineSentencePreviews();
+  if(alreadyOpen)return;
+  box.querySelector('b').textContent=title;
+  box.querySelector('.en').textContent=data.en;
+  box.querySelector('.cn').textContent=data.cn||'';
+  box.classList.add('show');
+  btn.classList.add('active');
+  requestAnimationFrame(()=>box.scrollIntoView({behavior:'smooth',block:'nearest'}));
+}
+function toggleSentencePreview(word,btn){
+  openInlineSentencePreview(word,btn,'定位原句');
+}
+function togglePracticeHint(word,btn){
+  openInlineSentencePreview(word,btn,'提示');
+}
+
+function highlightCurrent(){document.querySelectorAll('.sentenceWrap').forEach(el=>el.classList.remove('current'));const el=document.getElementById(`sent-${state.sentence}`);if(el)el.classList.add('current')}
+function updatePlayerMeta(){const flat=currentFlat(),p=currentPassage();if(!flat.length||!p){document.getElementById('nowTitle').textContent='—';document.getElementById('nowMeta').textContent='—';document.getElementById('timeline').style.width='0%';return}const s=flat[state.sentence]||flat[0];document.getElementById('nowTitle').textContent=s.sectionTitle;document.getElementById('nowMeta').textContent=`第 ${state.sentence+1} / ${flat.length} 句 · ${p.source}`;document.getElementById('timeline').style.width=((state.sentence)/Math.max(1,flat.length-1)*100)+'%'}
+function updateProgress(){const p=currentPassage();if(!p){document.getElementById('progressText').textContent='0 / 0';document.getElementById('progressBar').style.width='0%';return}ensureFlowState();const completed=completedSectionCount();const total=p.sections.length+2;const current=completed+(state.flow.memoryDone?1:0)+(state.flow.outputDone?1:0);document.getElementById('progressText').textContent=`${current} / ${total} 个学习节点`;document.getElementById('progressBar').style.width=(total?current/total*100:0)+'%'}
+function toggleAuto(){setAutoState(!state.auto)}
+function clearSpeaking(){document.querySelectorAll('.word.speaking').forEach(el=>el.classList.remove('speaking'))}
+function getSpokenText(text){
+  return String(text||'')
+    .replace(/^\s*(Chen Jie|Peter)\s*:\s*/i,'')
+    .trim();
+}
+let preferredVoices=[];
+function refreshPreferredVoices(){preferredVoices=(synth&&synth.getVoices?synth.getVoices():[])||[]}
+refreshPreferredVoices();
+if(synth&&'onvoiceschanged' in synth)synth.onvoiceschanged=refreshPreferredVoices;
+function pickNaturalVoice(lang='en-US'){
+  refreshPreferredVoices();
+  const wantZh=String(lang).toLowerCase().startsWith('zh');
+  const pool=preferredVoices.filter(v=>wantZh?String(v.lang||'').toLowerCase().startsWith('zh'):String(v.lang||'').toLowerCase().startsWith('en'));
+  if(!pool.length)return null;
+  const score=v=>{
+    const n=String(v.name||'').toLowerCase(),l=String(v.lang||'').toLowerCase();
+    let s=0;
+    if(wantZh){
+      if(/xiaoxiao|晓晓/.test(n))s+=100;
+      if(/yunxi|云希|xiaoyi|晓伊/.test(n))s+=85;
+      if(/natural|neural|online/.test(n))s+=45;
+      if(l==='zh-cn')s+=20;
+    }else{
+      if(/aria/.test(n))s+=120;
+      if(/jenny|ava|emma/.test(n))s+=110;
+      if(/samantha/.test(n))s+=95;
+      if(/google us english/.test(n))s+=90;
+      if(/natural|neural|online|premium/.test(n))s+=55;
+      if(l==='en-us')s+=25;
+    }
+    if(v.default)s+=8;
+    return s;
+  };
+  return pool.slice().sort((a,b)=>score(b)-score(a))[0]||pool[0];
+}
+function applyNaturalVoice(u,lang){
+  u.lang=lang||'en-US';
+  const voice=pickNaturalVoice(u.lang);
+  if(voice)u.voice=voice;
+  u.pitch=1;
+  u.volume=1;
+}
+function speakText(text){synth.cancel();const spoken=getSpokenText(text);const u=new SpeechSynthesisUtterance(spoken);applyNaturalVoice(u,'en-US');u.rate=state.rate;synth.speak(u)}
+function resetMemoryPauseButtons(){document.querySelectorAll('.modulePauseBtn').forEach(btn=>btn.textContent='⏸ 暂停朗读')}
+function speakSegments(segments){synth.cancel();resetMemoryPauseButtons();const list=(segments||[]).filter(x=>x&&String(x.text||'').trim());let i=0;const playNext=()=>{if(i>=list.length){resetMemoryPauseButtons();return}const seg=list[i++];const u=new SpeechSynthesisUtterance(String(seg.text||'').trim());applyNaturalVoice(u,seg.lang||'en-US');u.rate=seg.lang==='zh-CN'?Math.max(0.92,Math.min(1.08,state.rate)):Math.max(0.92,Math.min(1.12,state.rate));u.onend=playNext;synth.speak(u)};playNext()}
+function toggleMemoryPause(btn){if(!synth.speaking&&!synth.paused)return;if(synth.paused){synth.resume();btn.textContent='⏸ 暂停朗读'}else{synth.pause();btn.textContent='▶ 继续朗读'}}
+function speakMemoryModule(type){const p=currentPassage();if(!p)return;const acc=collectAccumulation(p);let segments=[];if(type==='words'){segments=acc.words.map(x=>({lang:'en-US',text:x.en}))}else if(type==='phrases'){segments=acc.phrases.map(x=>({lang:'en-US',text:x.en}))}else if(type==='grammar'){segments=acc.grammar.flatMap(g=>[{lang:'zh-CN',text:`${g.overview||g.rule||''} ${g.foundation||''} 这次先重点记住：${g.focus||g.memory||g.structure||''}`},{lang:'zh-CN',text:(g.mistake||g.note)?`注意：${g.mistake||g.note}`:''},{lang:'en-US',text:g.example||''}])}else if(type==='sentences'){segments=acc.sentences.map(x=>({lang:'en-US',text:x.en}))}else if(type==='output'){const draft=(state.flow&&state.flow.outputText)||'';segments=draft?[{lang:'en-US',text:draft}]:[{lang:'zh-CN',text:'请用两到四句英语概括核心内容，再补充一到两个关键信息，尽量主动使用已积累的词汇或搭配。'}]}speakSegments(segments)}
+function playSentence(i){const flat=currentFlat();if(!flat.length)return;if(state.sectionPlayOnce!==null&&flat[i]&&flat[i].section!==state.sectionPlayOnce)state.sectionPlayOnce=null;state.sentence=i;if(flat[i])setCurrentFlowSection(flat[i].section,false);highlightCurrent();updatePlayerMeta();renderFlowPanel();const s=flat[i];synth.cancel();clearSpeaking();const spoken=getSpokenText(s.text);utter=new SpeechSynthesisUtterance(spoken);applyNaturalVoice(utter,'en-US');utter.rate=state.rate;utter.onstart=()=>{state.playing=true;document.getElementById('playBtn').textContent='❚❚';const el=document.getElementById(`sent-${i}`);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})};utter.onboundary=(ev)=>{const wrap=document.getElementById(`sent-${i}`);if(!wrap)return;const words=[...wrap.querySelectorAll('.word')];clearSpeaking();const target=words.find(w=>{const t=norm(w.dataset.text||w.innerText||'');const start=norm(spoken).indexOf(t);return start>-1&&ev.charIndex>=start&&ev.charIndex<start+t.length});if(target)target.classList.add('speaking')};utter.onend=()=>{clearSpeaking();markDone(i);state.playing=false;document.getElementById('playBtn').textContent='▶';updateProgress();const cur=flat[i];const next=flat[i+1];if(cur&&state.sectionPlayOnce===cur.section){if(next&&next.section===cur.section){state.sentence=i+1;setTimeout(()=>playSentence(state.sentence),200)}else{state.sectionPlayOnce=null}}else if(cur&&state.sectionAuto[cur.section]&&next&&next.section===cur.section){state.sentence=i+1;setTimeout(()=>playSentence(state.sentence),200)}else if(state.auto&&i<flat.length-1){state.sentence=i+1;setTimeout(()=>playSentence(state.sentence),200)}};synth.speak(utter)}
+function togglePlay(){const flat=currentFlat();if(!flat.length)return;if(state.playing){synth.cancel();state.playing=false;document.getElementById('playBtn').textContent='▶'}else playSentence(state.sentence)}
+function prevSentence(){const flat=currentFlat();if(flat.length){state.sentence=Math.max(0,state.sentence-1);playSentence(state.sentence)}}
+function nextSentence(){const flat=currentFlat();if(flat.length){state.sentence=Math.min(flat.length-1,state.sentence+1);playSentence(state.sentence)}}
+function repeatSentence(){const flat=currentFlat();if(flat.length)playSentence(state.sentence)}
+function cycleSpeed(){const rates=[0.8,1,1.2,1.35];let idx=rates.indexOf(state.rate);state.rate=rates[(idx+1)%rates.length];document.getElementById('speedBtn').textContent=state.rate.toFixed(1)+'×';if(state.playing)playSentence(state.sentence)}
+
+
+function collectAccumulation(p){
+  return {
+    words:(p.accumWords||[]).map(w=>({en:w,cn:p.vocab[w]||p.vocab[norm(w)]||''})),
+    phrases:(p.accumPhrases||[]).map(w=>({en:w,cn:p.phrases[w]})),
+    grammar:getGrammarPoints(p),
+    sentences:(p.goodSentences||[]).slice(0,2).map(s=>({...s,blanks:(s.blanks||[]).filter(Boolean).slice(0,5)}))
+  }
+}
+function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildMemoryItems(p){const acc=collectAccumulation(p);return {total:acc.words.length+acc.phrases.length+acc.grammar.length+acc.sentences.length,acc}}
+
+function resetMemoryWork(){
+  state.memoryWork={words:{},wordDone:{},wordSolved:{},wordErrors:{},phrases:{},phraseDone:{},phraseSolved:{},phraseErrors:{},grammar:{},grammarDone:{},grammarSolved:{},grammarErrors:{},sentences:{},sentenceDone:{},sentenceSolved:{},sentenceFeedback:{},outputDone:false}
+}
+function setMemoryTab(tab){
+  state.memoryTab=tab==='post'?'post':'pre';
+  if(state.memoryMode==='practice'){
+    state.memoryMode='review';
+    state.memorySubmitted=false;
+    state.memoryResults=null;
+    resetMemoryWork();
+  }
+  renderMemory();
+}
+function setAutoState(on){state.auto=!!on;const btn=document.getElementById('autoBtn');if(btn){btn.textContent=`连续听：${state.auto?'开':'关'}`;btn.classList.toggle('active',state.auto)}}
+function startMemoryPractice(){
+  setAutoState(false);synth.cancel();state.playing=false;
+  const playBtn=document.getElementById('playBtn');if(playBtn)playBtn.textContent='▶';
+  state.practiceTab=state.memoryTab;
+  state.memoryMode='practice';state.memorySubmitted=false;state.memoryResults=null;resetMemoryWork();renderMemory();updateProgress()
+}
+function backToMemory(){state.memoryMode='review';state.memorySubmitted=false;state.memoryResults=null;resetMemoryWork();renderMemory();updateProgress()}
+function lettersOnly(s){return String(s||'').replace(/[^A-Za-z]/g,'').toLowerCase()}
+function spellingChars(word){const chars=[];for(const ch of String(word)){if(/[A-Za-z]/.test(ch))chars.push({type:'letter',char:ch});else if(/\s/.test(ch))chars.push({type:'space',char:ch});else chars.push({type:'symbol',char:ch})}return chars}
+function focusSpellInput(i){const input=document.getElementById(`spell-hidden-${i}`);if(input){input.focus();input.click()}}
+function focusNextPendingWord(start=0){const p=currentPassage();if(!p||state.memorySubmitted)return false;const count=collectAccumulation(p).words.length;for(let i=start;i<count;i++){if(!state.memoryWork.wordDone[i]){const input=document.getElementById(`spell-hidden-${i}`);if(input){input.focus();input.click();return true}}}return false}
+function renderSpellSlots(word,typed){let pos=0;return spellingChars(word).map(c=>{if(c.type==='letter'){const v=typed[pos++]||'';return `<span class="spellChar ${v?'':'empty'}">${v||'•'}</span>`}if(c.type==='space')return '<span class="spellSpace"></span>';return `<span class="spellSymbol">${esc(c.char)}</span>`}).join('')}
+function updateSpellSlots(i,word,typed){const holder=document.getElementById(`spell-chars-${i}`);if(holder)holder.innerHTML=renderSpellSlots(word,typed)}
+function completeWord(i,target,solved){state.memoryWork.wordDone[i]=true;state.memoryWork.wordSolved[i]=!!solved;state.memoryWork.words[i]=target;setTimeout(()=>{renderMemory();updateProgress();focusNextPendingWord(i+1);maybeFinishMemory()},140)}
+function handleSpellingInput(i,input){const p=currentPassage();if(!p||state.memorySubmitted||state.memoryWork.wordDone[i])return;hideAllInlineSentencePreviews();const acc=collectAccumulation(p).words;const target=acc[i].en;const needed=lettersOnly(target).length;let typed=lettersOnly(input.value).slice(0,needed);input.value=typed;state.memoryWork.words[i]=typed;updateSpellSlots(i,target,typed);if(typed.length<needed)return;if(typed===lettersOnly(target)){completeWord(i,target,true)}else{const panel=document.getElementById(`spell-panel-${i}`);state.memoryWork.wordErrors[i]=(state.memoryWork.wordErrors[i]||0)+1;if(panel)panel.classList.add('wrongFlash');speakText(target);if(state.memoryWork.wordErrors[i]>=2){setTimeout(()=>{if(panel)panel.classList.remove('wrongFlash');completeWord(i,target,false)},420)}else{setTimeout(()=>{state.memoryWork.words[i]='';input.value='';updateSpellSlots(i,target,'');if(panel)panel.classList.remove('wrongFlash');input.focus()},420)}}}
+function preparePhrase(i){if(!state.memoryWork.phrases[i]){const p=currentPassage();const acc=collectAccumulation(p).phrases;const answer=acc[i].en.split(' ');const pool=shuffle(acc.filter((x,idx)=>idx!==i).flatMap(x=>x.en.split(' ')).filter(t=>!answer.includes(t))).slice(0,2);state.memoryWork.phrases[i]={answerTokens:answer,bank:shuffle([...answer,...pool]),built:[]}}return state.memoryWork.phrases[i]}
+function completePhrase(i,solved){state.memoryWork.phraseDone[i]=true;state.memoryWork.phraseSolved[i]=!!solved;state.memoryWork.phrases[i]=state.memoryWork.phrases[i]||{};state.memoryWork.phrases[i].built=[];renderMemory();updateProgress();maybeFinishMemory()}
+function addPhraseToken(i,idx){if(state.memorySubmitted||state.memoryWork.phraseDone[i])return;const p=currentPassage();const acc=collectAccumulation(p).phrases;const item=preparePhrase(i);if(item.built.includes(idx))return;item.built.push(idx);const finished=item.built.length===item.answerTokens.length;renderMemory();if(!finished)return;const built=item.built.map(x=>item.bank[x]).join(' ');if(norm(built)===norm(acc[i].en)){setTimeout(()=>completePhrase(i,true),180)}else{state.memoryWork.phraseErrors[i]=(state.memoryWork.phraseErrors[i]||0)+1;speakText(acc[i].en);if(state.memoryWork.phraseErrors[i]>=2){setTimeout(()=>completePhrase(i,false),420)}else{setTimeout(()=>{item.built=[];renderMemory()},420)}}}
+function removePhraseToken(i,pos){if(state.memorySubmitted||state.memoryWork.phraseDone[i])return;const item=preparePhrase(i);item.built.splice(pos,1);renderMemory()}
+
+function answerGrammar(i,choice){
+  if(state.memorySubmitted||state.memoryWork.grammarDone[i])return;
+  const p=currentPassage();const points=collectAccumulation(p).grammar;const item=points[i];if(!item||!item.check)return;
+  state.memoryWork.grammar[i]=choice;
+  if(choice===item.check.answer){
+    state.memoryWork.grammarDone[i]=true;state.memoryWork.grammarSolved[i]=true;
+    renderMemory();maybeFinishMemory();
+  }else{
+    state.memoryWork.grammarErrors[i]=(state.memoryWork.grammarErrors[i]||0)+1;
+    if(state.memoryWork.grammarErrors[i]>=2){
+      state.memoryWork.grammarDone[i]=true;state.memoryWork.grammarSolved[i]=false;
+      renderMemory();maybeFinishMemory();
+    }else{
+      renderMemory();
+      setTimeout(()=>{state.memoryWork.grammar[i]=null;renderMemory()},500);
+    }
+  }
+}
+function setSentenceBlank(i,j,val){
+ const p=currentPassage();if(!p||state.memorySubmitted)return;
+ const acc=collectAccumulation(p).sentences;
+ if(!state.memoryWork.sentences[i])state.memoryWork.sentences[i]={};
+ state.memoryWork.sentences[i][j]=val;
+ const item=acc[i];
+ const vals=item.blanks.map((_,idx)=>String(state.memoryWork.sentences[i]?.[idx]||'').trim());
+ if(vals.every(v=>v.length>0)){
+   const ok=item.blanks.every((w,idx)=>norm(vals[idx])===norm(w));
+   state.memoryWork.sentenceFeedback[i]=ok?'ok':'bad';
+   if(ok){state.memoryWork.sentenceDone[i]=true;state.memoryWork.sentenceSolved[i]=true;setTimeout(()=>{renderMemory();updateProgress();maybeFinishMemory()},140)}
+   else{state.memoryWork.sentenceDone[i]=false;state.memoryWork.sentenceSolved[i]=false;renderSentenceFeedbackOnly(i,item)}
+ }else{
+   state.memoryWork.sentenceFeedback[i]=null;renderSentenceFeedbackOnly(i,item);
+ }
+}
+function renderSentenceFeedbackOnly(i,item){
+ const fb=document.getElementById(`sentence-feedback-${i}`);if(!fb)return;
+ const status=state.memoryWork.sentenceFeedback[i];
+ if(status==='bad')fb.innerHTML='<div class="feedback bad">还有空没有填对，请直接修改后继续。</div>';
+ else if(status==='ok')fb.innerHTML='<div class="feedback ok">答对了。</div>';
+ else fb.innerHTML='';
+}
+function renderSentencePracticeLine(obj,i){let sentence=obj.en;const blanks=obj.blanks||[];let out='';let rest=sentence;blanks.forEach((w,j)=>{const pos=rest.toLowerCase().indexOf(w.toLowerCase());if(pos===-1)return;out+=esc(rest.slice(0,pos));const val=(state.memoryWork.sentences[i]&&state.memoryWork.sentences[i][j])||'';const status=state.memoryWork.sentenceFeedback[i];out+=`<input class="blankInput ${w.length<=5?'short':''} ${status==='ok'?'correct':status==='bad'?'wrong':''}" value="${esc(val)}" oninput="setSentenceBlank(${i},${j},this.value)" ${state.memoryWork.sentenceDone[i]?'disabled':''}>`;rest=rest.slice(pos+w.length)});out+=esc(rest);return out}
+function setPracticeOutput(val){state.flow.outputText=val;saveFlowState()}
+function completePracticeOutput(){const ta=document.getElementById('practiceOutputTextarea');const val=ta?ta.value:state.flow.outputText;state.flow.outputText=val||'';state.memoryWork.outputDone=!!String(val||'').trim();state.flow.outputDone=state.memoryWork.outputDone;saveFlowState();renderMemory();renderFlowPanel();updateProgress();maybeFinishMemory()}
+
+function calculateMemoryResults(){
+ const p=currentPassage();if(!p)return null;const acc=collectAccumulation(p);
+ const usePost=state.practiceTab==='post';
+ const results={words:[],phrases:[],grammar:[],sentences:[],score:0,total:acc.words.length+acc.phrases.length+acc.grammar.length+(usePost?acc.sentences.length:0)};
+ acc.words.forEach((it,i)=>{const ok=!!state.memoryWork.wordSolved[i];results.words.push({ok,answer:it.en});if(ok)results.score++});
+ acc.phrases.forEach((it,i)=>{const ok=!!state.memoryWork.phraseSolved[i];results.phrases.push({ok,answer:it.en});if(ok)results.score++});
+ acc.grammar.forEach((it,i)=>{const ok=!!state.memoryWork.grammarSolved[i];results.grammar.push({ok,answer:it.check?.answer||''});if(ok)results.score++});
+ if(usePost)acc.sentences.forEach((it,i)=>{const ok=!!state.memoryWork.sentenceSolved[i];results.sentences.push({ok,answer:it.blanks});if(ok)results.score++});
+ return results
+}
+function maybeFinishMemory(){
+ const p=currentPassage();if(!p||state.memoryMode!=='practice'||state.memorySubmitted)return;
+ const acc=collectAccumulation(p);const usePost=state.practiceTab==='post';
+ const wordsDone=acc.words.every((_,i)=>!!state.memoryWork.wordDone[i]);
+ const phrasesDone=acc.phrases.every((_,i)=>!!state.memoryWork.phraseDone[i]);
+ const grammarDone=acc.grammar.every((_,i)=>!!state.memoryWork.grammarDone[i]);
+ const sentencesDone=!usePost||acc.sentences.every((_,i)=>!!state.memoryWork.sentenceDone[i]);
+ const outputDone=!usePost||!!state.memoryWork.outputDone;
+ if(wordsDone&&phrasesDone&&grammarDone&&sentencesDone&&outputDone){
+   state.memorySubmitted=true;state.memoryResults=calculateMemoryResults();
+   ensureFlowState();state.flow.memoryDone=true;saveFlowState();
+   renderMemory();renderFlowPanel();updateProgress();
+ }
+}
+function submitMemory(){maybeFinishMemory()}
+
+function renderWordPractice(acc,results){return `<div class="practiceGroup"><h3>优秀词汇｜按字母拼写</h3>${acc.words.map((x,i)=>{const done=!!state.memoryWork.wordDone[i];if(done){const ok=state.memoryWork.wordSolved[i];return `<div class="practiceItem"><div class="practiceCnRow"><div class="practiceCn">${x.cn}</div><button class="locateWordBtn" onclick="togglePracticeHint(${JSON.stringify(x.en)},this)">提示</button></div><div class="masteredCard ${ok?'':'forcedReveal'}">${ok?'<span class="masteredMark">已完成</span>':'<span class="masteredMark">已展示</span>'}<b>${x.en}</b><span>${x.cn}</span></div></div>`}const typed=state.memoryWork.words[i]||'';return `<div class="practiceItem"><div class="practiceCnRow"><div class="practiceCn">${x.cn}</div><button class="locateWordBtn" onclick="togglePracticeHint(${JSON.stringify(x.en)},this)">提示</button></div><div class="spellPanel" id="spell-panel-${i}" onclick="focusSpellInput(${i})"><div class="spellChars" id="spell-chars-${i}">${renderSpellSlots(x.en,typed)}</div><input class="spellHidden" id="spell-hidden-${i}" value="${esc(typed)}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" oninput="handleSpellingInput(${i},this)"></div><div class="spellHint">点击“提示”可查看原句和中文；开始输入后提示自动隐藏。第一次错误会清空重试，连续两次错误才展示答案。</div></div>`}).join('')}</div>`}
+function renderPhrasePractice(acc,results){return `<div class="practiceGroup"><h3>亮点搭配｜点选词块拼接</h3>${acc.phrases.map((x,i)=>{const done=!!state.memoryWork.phraseDone[i];if(done){const ok=state.memoryWork.phraseSolved[i];return `<div class="practiceItem"><div class="practiceCn">${x.cn}</div><div class="masteredCard ${ok?'':'forcedReveal'}">${ok?'<span class="masteredMark">已完成</span>':'<span class="masteredMark">已展示</span>'}<b>${x.en}</b><span>${x.cn}</span></div></div>`}const item=preparePhrase(i);return `<div class="practiceItem"><div class="practiceCn">${x.cn}</div><div class="phraseAnswer">${item.built.length?item.built.map((bankIdx,pos)=>`<button class="chip answer" onclick="removePhraseToken(${i},${pos})">${item.bank[bankIdx]}</button>`).join(''):'<span class="placeholder">点击下方词块开始拼搭配</span>'}</div><div class="phraseBank">${item.bank.map((tk,idx)=>`<button class="chip ${item.built.includes(idx)?'used':''}" onclick="addPhraseToken(${i},${idx})">${tk}</button>`).join('')}</div></div>`}).join('')}</div>`}
+function renderGrammarPractice(points){
+ return `<div class="practiceGroup"><h3>语法｜知识点自测</h3>${points.map((g,i)=>{const done=!!state.memoryWork.grammarDone[i];const selected=state.memoryWork.grammar[i];const errors=state.memoryWork.grammarErrors[i]||0;return `<div class="practiceItem"><div class="practiceLabel">${g.title}</div><div style="font-size:15px;font-weight:750;line-height:1.7">${g.check?.question||''}</div><div class="grammarQuizOptions">${(g.check?.options||[]).map(opt=>`<button class="grammarQuizOpt ${done&&opt===g.check.answer?'correct':selected===opt&&opt!==g.check.answer?'wrong':''}" onclick="answerGrammar(${i},${JSON.stringify(opt)})" ${done?'disabled':''}>${opt}</button>`).join('')}</div>${done?`<div class="grammarQuizDone">${state.memoryWork.grammarSolved[i]?'答对了。':'连续两次未答对，正确答案：'+g.check.answer}</div>`:errors===1?'<div class="feedback bad">再想一次。</div>':''}</div>`}).join('')}</div>`
+}
+function renderSentencePractice(acc,results){return `<div class="practiceGroup"><h3>优秀句子｜一词一空，最多 5 个</h3>${acc.sentences.map((x,i)=>{const done=!!state.memoryWork.sentenceDone[i];return `<div class="practiceItem"><div class="sentenceZh">${x.cn}</div><div class="sentenceBlankLine">${renderSentencePracticeLine(x,i)}</div><div id="sentence-feedback-${i}">${done?'<div class="feedback ok">答对了。</div>':state.memoryWork.sentenceFeedback[i]==='bad'?'<div class="feedback bad">还有空没有填对，请直接修改后继续。</div>':''}</div></div>`}).join('')}</div>`}
+function renderOutputPractice(){
+ return `<div class="practiceGroup"><h3>篇章输出｜2—4 句表达</h3><div class="practiceItem"><div class="practiceLabel">用自己的话概括核心内容，并尽量调用刚才记忆过的词汇或搭配。</div><div class="practiceOutput"><textarea id="practiceOutputTextarea" oninput="setPracticeOutput(this.value)" placeholder="Write here...">${esc(state.flow.outputText||'')}</textarea><div class="practiceOutputFoot"><span class="outputState ${state.memoryWork.outputDone?'done':''}">${state.memoryWork.outputDone?'✓ 已完成输出':'写完后点击右侧按钮即可，不做死字数。'}</span><button class="memoryStageBtn" onclick="completePracticeOutput()">${state.memoryWork.outputDone?'已完成':'完成输出'}</button></div></div></div></div>`
+}
+
+function renderWordsReview(acc){return `<div class="memorySection"><div class="memorySectionHead"><h3>优秀词汇</h3><div class="memorySectionHeadRight"><span>高价值、值得主动记忆</span><button class="modulePlayBtn" onclick="speakMemoryModule('words')">🔊 播放朗读</button><button class="modulePauseBtn" onclick="toggleMemoryPause(this)">⏸ 暂停朗读</button></div></div><div class="accumGrid">${acc.words.map(x=>`<div class="accumCard"><div class="accumCardTop"><b>${x.en}</b><button class="locateWordBtn" onclick="toggleSentencePreview(${JSON.stringify(x.en)},this)">定位原句</button></div><span>${x.cn}</span></div>`).join('')}</div></div>`}
+function renderPhrasesReview(acc){return `<div class="memorySection"><div class="memorySectionHead"><h3>亮点搭配</h3><div class="memorySectionHeadRight"><span>优先积累可迁移表达</span><button class="modulePlayBtn" onclick="speakMemoryModule('phrases')">🔊 播放朗读</button><button class="modulePauseBtn" onclick="toggleMemoryPause(this)">⏸ 暂停朗读</button></div></div><div class="accumGrid">${acc.phrases.map(x=>`<div class="accumCard"><b>${x.en}</b><span>${x.cn}</span></div>`).join('')}</div></div>`}
+function renderGrammarReview(acc){return `<div class="memorySection"><div class="memorySectionHead"><h3>语法</h3><div class="memorySectionHeadRight"><span>先认识大知识点，再逐步落到本次重点</span><button class="modulePlayBtn" onclick="speakMemoryModule('grammar')">🔊 播放朗读</button><button class="modulePauseBtn" onclick="toggleMemoryPause(this)">⏸ 暂停朗读</button></div></div>${renderGrammarCards(acc.grammar)}</div>`}
+function renderSentencesReview(acc){return `<div class="memorySection"><div class="memorySectionHead"><h3>优秀句子</h3><div class="memorySectionHeadRight"><span>学后再沉淀完整表达</span><button class="modulePlayBtn" onclick="speakMemoryModule('sentences')">🔊 播放朗读</button><button class="modulePauseBtn" onclick="toggleMemoryPause(this)">⏸ 暂停朗读</button></div></div><div class="accumGrid">${acc.sentences.map(x=>`<div class="accumCard accumWide"><b>${x.en}</b><span>${x.cn}</span></div>`).join('')}</div></div>`}
+function renderOutputReview(){
+ ensureFlowState();
+ return `<div class="memorySection" id="memory-output-section"><div class="memorySectionHead"><h3>篇章输出</h3><div class="memorySectionHeadRight"><span>学后用自己的语言完成迁移</span><button class="modulePlayBtn" onclick="speakMemoryModule('output')">🔊 播放朗读</button><button class="modulePauseBtn" onclick="toggleMemoryPause(this)">⏸ 暂停朗读</button></div></div><div class="outputReviewCard"><div class="outputPrompt">用 <b>2—4 句英语</b>概括核心事件或观点，再补充 1—2 个关键信息；尽量主动使用已积累的词汇或搭配。</div><textarea id="outputTextarea" class="outputTextarea" placeholder="Write here..." oninput="saveOutputText(this.value)">${esc(state.flow.outputText||'')}</textarea><div class="outputFoot"><div class="outputState ${state.flow.outputDone?'done':''}">${state.flow.outputDone?'✓ 已保存篇章输出':'写到表达完整即可，不强制固定句数。'}</div><button class="memoryStageBtn" onclick="completeOutput()">${state.flow.outputDone?'更新输出':'保存输出'}</button></div></div></div>`
+}
+
+function renderMemory(){
+ const p=currentPassage();const box=document.getElementById('memory');if(!p){box.innerHTML='';return}
+ ensureFlowState();const {acc}=buildMemoryItems(p);
+
+ if(state.memoryMode==='review'){
+   const isPre=state.memoryTab==='pre';
+   box.innerHTML=`<div class="memoryHead"><div><h2>日积月累</h2><p>先记忆，再检测。学前聚焦词汇、短语和语法；学后再加入优秀句子与篇章输出。</p><div class="memoryTabs"><button class="memoryTab ${isPre?'active':''}" onclick="setMemoryTab('pre')">学前模式</button><button class="memoryTab ${!isPre?'active':''}" onclick="setMemoryTab('post')">学后模式</button></div><div class="memoryModeTip">${isPre?'学前模式：先记词汇、短语和语法体系；语法重点记“属于哪类知识、核心结构、识记规则和注意点”，再进入语篇。':'学后模式：完整回收词汇、短语、语法、优秀句子和篇章输出，形成学习闭环。'}</div></div><button class="memoryStageBtn" onclick="startMemoryPractice()">我记住了</button></div>
+   ${renderWordsReview(acc)}
+   ${renderPhrasesReview(acc)}
+   ${renderGrammarReview(acc)}
+   ${isPre?'':renderSentencesReview(acc)+renderOutputReview()}`;
+   return;
+ }
+
+ const usePost=state.practiceTab==='post';
+ box.innerHTML=`<div class="memoryHead"><div><h2>日积月累｜检测</h2><p>${usePost?'学后检测：词汇、短语、语法、优秀句子与篇章输出。':'学前检测：词汇、短语与语法。'}</p></div><div class="memoryActions"><button class="smallBtn" onclick="backToMemory()">返回日积月累</button>${state.memorySubmitted?'<button class="memoryStageBtn" onclick="startMemoryPractice()">再做一轮</button>':''}</div></div>
+ <div class="practiceWrap">${renderWordPractice(acc,state.memoryResults)}${renderPhrasePractice(acc,state.memoryResults)}${renderGrammarPractice(acc.grammar)}${usePost?renderSentencePractice(acc,state.memoryResults)+renderOutputPractice():''}</div>
+ <div class="submitRow"><div class="scoreBox">${state.memorySubmitted?`本轮自动检测完成：${state.memoryResults.score} / ${state.memoryResults.total} 个客观项目${usePost?'；篇章输出已记录':''}`:'系统会在当前模式要求的项目全部完成后自动结束检测'}</div></div>`;
+ if(!state.memorySubmitted)setTimeout(()=>focusNextPendingWord(0),60)
+}
+
+render();
+
+</script>
+<script src="../assets/module-bridge.js?v=20261209d"></script></body>
+</html>

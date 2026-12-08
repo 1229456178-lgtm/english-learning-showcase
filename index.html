@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#3157e8">
+  <meta name="description" content="以真实词库、互动拼读、篇章精读和个性化作业连接英语学习。可操作的英语学习产品作品。">
+  <title>英语学习工作台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="assets/layout-refinement.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到学习内容</a>
+  <header class="site-header">
+    <div class="learner-switch"><label for="profileSelect">学员</label><select id="profileSelect" aria-label="学员"></select></div>
+    <nav id="navigation" aria-label="主要导航">
+      <a href="#home" data-route="home">首页</a><a href="#vocab" data-route="vocab">单词速记</a><a href="#phonics" data-route="phonics">自然拼读</a><a href="#reading" data-route="reading">篇章精读</a><a href="#cases" data-route="cases">个性化作业</a>
+    </nav>
+    <div class="header-tools"><button class="icon-button" id="backupButton" title="导出本机学习记录" aria-label="导出本机学习记录"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <dialog id="wordbookDialog" aria-labelledby="wordbookTitle"><button class="dialog-close" id="closeWordbook" aria-label="关闭生词本">×</button><h2 id="wordbookTitle">生词本</h2><div id="wordbookContent"></div><div class="dialog-actions"><a class="ui-btn primary" href="#vocab" id="wordbookStudy">进入单词学习</a></div></dialog>
+  <dialog id="roadmapDialog" aria-labelledby="roadmapTitle"><button class="dialog-close" aria-label="关闭规划说明">×</button><span class="ui-tag blue">规划功能</span><h2 id="roadmapTitle">从一张试卷，到一次有针对性的学习</h2><p class="dialog-intro">正式上线后的拍照批改与个性化作业流程。</p><ol class="roadmap"><li><b>拍照上传</b><span>提交原题与学生真实作答</span></li><li><b>识别与确认</b><span>核对题目、手写答案和批注</span></li><li><b>确认错因</b><span>找到值得优先修正的核心问题</span></li><li><b>生成个性化作业</b><span>讲义、针对练习与迁移任务相互衔接</span></li><li><b>学习与练习</b><span>理解规则，再在新语境中主动调用</span></li></ol><p class="roadmap-note">当前作品展示流程设计，不上传图片、不调用 AI、不执行批改。可以先查看已完成的真实作业案例。</p><div class="dialog-actions"><button class="ui-btn primary" id="viewRealCases">查看真实案例</button><button class="ui-btn" id="closeRoadmap">返回学习</button></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/store.js"></script><script src="assets/catalog.js"></script><script src="assets/wordbook.js"></script><script src="assets/profile-engine.js"></script><script src="assets/cases.js"></script><script src="assets/app.js?v=20261209d"></script>
+</body>
+</html>

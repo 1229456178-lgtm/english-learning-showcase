@@ -1,0 +1,222 @@
+{
+  "ph_p": {
+    "source": "https://phoneme-audio.vercel.app/audio/p_isolation.mp3",
+    "path": "assets/audio/native-5c04f1dda6f6.mp3",
+    "bytes": 12016
+  },
+  "ph_f": {
+    "source": "https://phoneme-audio.vercel.app/audio/f_isolation.mp3",
+    "path": "assets/audio/native-24cd7d835779.mp3",
+    "bytes": 15673
+  },
+  "ph_n": {
+    "source": "https://phoneme-audio.vercel.app/audio/n_isolation.mp3",
+    "path": "assets/audio/native-f64d18ad2869.mp3",
+    "bytes": 19853
+  },
+  "ph_t": {
+    "source": "https://phoneme-audio.vercel.app/audio/t_isolation.mp3",
+    "path": "assets/audio/native-f91f806dda55.mp3",
+    "bytes": 11493
+  },
+  "ph_sh": {
+    "source": "https://phoneme-audio.vercel.app/audio/ʃ_isolation.mp3",
+    "path": "assets/audio/native-444d1eb4df08.mp3",
+    "bytes": 18808
+  },
+  "ph_ch": {
+    "source": "https://phoneme-audio.vercel.app/audio/tʃ_isolation.mp3",
+    "path": "assets/audio/native-80f1e9327fb6.mp3",
+    "bytes": 12538
+  },
+  "ph_d": {
+    "source": "https://phoneme-audio.vercel.app/audio/d_isolation.mp3",
+    "path": "assets/audio/native-04dece1fead3.mp3",
+    "bytes": 12016
+  },
+  "ph_s": {
+    "source": "https://phoneme-audio.vercel.app/audio/s_isolation.mp3",
+    "path": "assets/audio/native-999c29da14e0.mp3",
+    "bytes": 17240
+  },
+  "ph_th": {
+    "source": "https://phoneme-audio.vercel.app/audio/θ_isolation.mp3",
+    "path": "assets/audio/native-8c3d3eae8842.mp3",
+    "bytes": 16196
+  },
+  "ph_k": {
+    "source": "https://phoneme-audio.vercel.app/audio/k_isolation.mp3",
+    "path": "assets/audio/native-6eb6ff270514.mp3",
+    "bytes": 11493
+  },
+  "ph_b": {
+    "source": "https://phoneme-audio.vercel.app/audio/b_isolation.mp3",
+    "path": "assets/audio/native-2566e69899c2.mp3",
+    "bytes": 11493
+  },
+  "ph_l": {
+    "source": "https://phoneme-audio.vercel.app/audio/l_isolation.mp3",
+    "path": "assets/audio/native-c565038c06bc.mp3",
+    "bytes": 20375
+  },
+  "ph_r": {
+    "source": "https://phoneme-audio.vercel.app/audio/r_isolation.mp3",
+    "path": "assets/audio/native-dd703f50a839.mp3",
+    "bytes": 15151
+  },
+  "ph_g": {
+    "source": "https://phoneme-audio.vercel.app/audio/g_isolation.mp3",
+    "path": "assets/audio/native-9ddb427593a7.mp3",
+    "bytes": 12538
+  },
+  "ph_v": {
+    "source": "https://phoneme-audio.vercel.app/audio/v_isolation.mp3",
+    "path": "assets/audio/native-b886f29acff2.mp3",
+    "bytes": 16718
+  },
+  "ph_dh": {
+    "source": "https://phoneme-audio.vercel.app/audio/ð_isolation.mp3",
+    "path": "assets/audio/native-2409a1509a4e.mp3",
+    "bytes": 18808
+  },
+  "ph_zh": {
+    "source": "https://phoneme-audio.vercel.app/audio/ʒ_isolation.mp3",
+    "path": "assets/audio/native-2b3ec149fb6e.mp3",
+    "bytes": 18808
+  },
+  "ph_z": {
+    "source": "https://phoneme-audio.vercel.app/audio/z_isolation.mp3",
+    "path": "assets/audio/native-e30fa00f50cd.mp3",
+    "bytes": 19853
+  },
+  "ph_ng": {
+    "source": "https://phoneme-audio.vercel.app/audio/ŋ_isolation.mp3",
+    "path": "assets/audio/native-3687d95c0743.mp3",
+    "bytes": 21420
+  },
+  "ph_dzh": {
+    "source": "https://phoneme-audio.vercel.app/audio/dʒ_isolation.mp3",
+    "path": "assets/audio/native-100c79aafb64.mp3",
+    "bytes": 13583
+  },
+  "ph_m": {
+    "source": "https://phoneme-audio.vercel.app/audio/m_isolation.mp3",
+    "path": "assets/audio/native-48aa530dcfaa.mp3",
+    "bytes": 19330
+  },
+  "ph_w": {
+    "source": "https://phoneme-audio.vercel.app/audio/w_isolation.mp3",
+    "path": "assets/audio/native-7d3a3d31ca79.mp3",
+    "bytes": 13061
+  },
+  "ph_y": {
+    "source": "https://phoneme-audio.vercel.app/audio/j_isolation.mp3",
+    "path": "assets/audio/native-ee2b7313e778.mp3",
+    "bytes": 14628
+  },
+  "ph_ii": {
+    "source": "https://phoneme-audio.vercel.app/audio/iː_isolation.mp3",
+    "path": "assets/audio/native-b0a8ead9fe4e.mp3",
+    "bytes": 16718
+  },
+  "ph_h": {
+    "source": "https://phoneme-audio.vercel.app/audio/h_isolation.mp3",
+    "path": "assets/audio/native-78fc5416bd87.mp3",
+    "bytes": 13583
+  },
+  "ph_ei": {
+    "source": "https://phoneme-audio.vercel.app/audio/eɪ_isolation.mp3",
+    "path": "assets/audio/native-603120d5bd12.mp3",
+    "bytes": 16196
+  },
+  "ph_ou": {
+    "source": "https://phoneme-audio.vercel.app/audio/əʊ_isolation.mp3",
+    "path": "assets/audio/native-caff2dff7f9e.mp3",
+    "bytes": 16196
+  },
+  "ph_ai": {
+    "source": "https://phoneme-audio.vercel.app/audio/aɪ_isolation.mp3",
+    "path": "assets/audio/native-dc7211f70258.mp3",
+    "bytes": 16718
+  },
+  "ph_uu": {
+    "source": "https://phoneme-audio.vercel.app/audio/uː_isolation.mp3",
+    "path": "assets/audio/native-055723e94202.mp3",
+    "bytes": 17763
+  },
+  "ph_aa": {
+    "source": "https://phoneme-audio.vercel.app/audio/ɑː_isolation.mp3",
+    "path": "assets/audio/native-e8b2718afcdd.mp3",
+    "bytes": 18285
+  },
+  "ph_er_long": {
+    "source": "https://phoneme-audio.vercel.app/audio/ɜː_isolation.mp3",
+    "path": "assets/audio/native-fc8b698990cd.mp3",
+    "bytes": 17763
+  },
+  "ph_ae": {
+    "source": "https://phoneme-audio.vercel.app/audio/æ_isolation.mp3",
+    "path": "assets/audio/native-45e73cc1caa4.mp3",
+    "bytes": 14106
+  },
+  "ph_aw_long": {
+    "source": "https://phoneme-audio.vercel.app/audio/ɔː_isolation.mp3",
+    "path": "assets/audio/native-8e393535b75c.mp3",
+    "bytes": 18285
+  },
+  "ph_e": {
+    "source": "https://phoneme-audio.vercel.app/audio/e_isolation.mp3",
+    "path": "assets/audio/native-01045f2f1fc9.mp3",
+    "bytes": 14628
+  },
+  "ph_i_short": {
+    "source": "https://phoneme-audio.vercel.app/audio/ɪ_isolation.mp3",
+    "path": "assets/audio/native-cc493586a520.mp3",
+    "bytes": 13061
+  },
+  "ph_uh": {
+    "source": "https://phoneme-audio.vercel.app/audio/ʌ_isolation.mp3",
+    "path": "assets/audio/native-ea90e340106a.mp3",
+    "bytes": 14106
+  },
+  "ph_o_short": {
+    "source": "https://phoneme-audio.vercel.app/audio/ɒ_isolation.mp3",
+    "path": "assets/audio/native-32ca0ccde062.mp3",
+    "bytes": 15151
+  },
+  "ph_oi": {
+    "source": "https://phoneme-audio.vercel.app/audio/ɔɪ_isolation.mp3",
+    "path": "assets/audio/native-e9485acd9292.mp3",
+    "bytes": 16718
+  },
+  "ph_schwa": {
+    "source": "https://phoneme-audio.vercel.app/audio/ə_isolation.mp3",
+    "path": "assets/audio/native-659f63ba9099.mp3",
+    "bytes": 14106
+  },
+  "ph_au": {
+    "source": "https://phoneme-audio.vercel.app/audio/aʊ_isolation.mp3",
+    "path": "assets/audio/native-79456cfe1898.mp3",
+    "bytes": 17240
+  },
+  "ph_u_short": {
+    "source": "https://phoneme-audio.vercel.app/audio/ʊ_isolation.mp3",
+    "path": "assets/audio/native-6943211bea6d.mp3",
+    "bytes": 13061
+  },
+  "ph_iə": {
+    "source": "https://phoneme-audio.vercel.app/audio/ɪə_isolation.mp3",
+    "path": "assets/audio/native-dfb4284ad792.mp3",
+    "bytes": 16196
+  },
+  "ph_ʊə": {
+    "source": "https://phoneme-audio.vercel.app/audio/ʊə_isolation.mp3",
+    "path": "assets/audio/native-9f0598ffe7d0.mp3",
+    "bytes": 14628
+  },
+  "ph_eə": {
+    "source": "https://phoneme-audio.vercel.app/audio/eə_isolation.mp3",
+    "path": "assets/audio/native-6b6445ce3b4b.mp3",
+    "bytes": 17240
+  }
+}
